@@ -250,6 +250,17 @@ body::after {
   border-bottom: 1px solid var(--steel-line);
 }
 
+@media (max-width: 540px) and (pointer: fine) {
+  .bar .jump {
+    user-select: none;
+  }
+
+  .bar.is-dragging,
+  .bar.is-dragging .jump a {
+    cursor: grabbing;
+  }
+}
+
 .jump {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -1331,6 +1342,52 @@ th.s2 {
   color: var(--ink);
 }
 
+.initiative-card {
+  display: block;
+  text-decoration: none;
+}
+
+.initiative-card-link,
+.initiative-article > a {
+  color: var(--amber);
+  text-decoration: underline;
+}
+
+.initiative-card-link {
+  display: inline-block;
+  margin-top: 12px;
+}
+
+.initiative-card:hover,
+.initiative-card:focus-visible {
+  border-color: var(--amber);
+  box-shadow: inset 0 0 0 1px var(--amber);
+}
+
+.initiative-article {
+  max-width: 54rem;
+  margin: 16px auto 0;
+  border: 1px solid var(--steel-line);
+  background: var(--bg-panel);
+  padding: clamp(16px, 4vw, 36px);
+  color: var(--ink);
+  font: 1.0625rem/1.65 system-ui, sans-serif;
+}
+
+.initiative-article h1,
+.initiative-article h2 {
+  line-height: 1.2;
+}
+
+.initiative-article h2 {
+  margin-top: 1.7em;
+}
+
+.initiative-article :is(p, li) a {
+  color: var(--cyan);
+  overflow-wrap: anywhere;
+}
+
 .ph {
   color: var(--muted);
   font-style: italic;
@@ -1378,11 +1435,22 @@ th.s2 {
 #views .gdp-panel .label,
 #views .telemetry .label,
 #views .ready > span,
+#views .extended-streams .label,
+#views .extended-streams .tab,
+#views .extended-streams .sub-banner h2,
 #views .milestone-strip > h2.tab {
   font-family: 'Foretell Industrial Sans', Arial, sans-serif;
   font-size: calc(2px + min(20px, calc((50cqw - 24px) / 13), calc((25cqw - 17px) / 6.4)));
   font-weight: 500;
   letter-spacing: 0.015em;
+}
+
+#views .extended-streams :is(.pl, .chip, th button, th .plain, .cname) {
+  font-family: 'Foretell Industrial Sans', Arial, sans-serif;
+}
+
+#views .extended-streams :is(.unit, .rank) {
+  font-family: 'Inconsolata', monospace;
 }
 
 #views .label-phrase {
@@ -1539,7 +1607,7 @@ th.s2 {
     <div class="calc-banner">
       <h2>U.S. IMPACT &amp; GROWTH CLOCK</h2>
       <p class="status-row">
-        <span class="status-description">Tracking Superintelligence &amp; Robotics Throughout&nbsp;the
+        <span class="status-description">// Tracking Superintelligence &amp; Robotics Throughout&nbsp;the
           <span class="status-last-row">
             <span>Transition to a Machine-Driven Economy</span>
           </span>
@@ -1817,13 +1885,65 @@ th.s2 {
       <p>// Core transition initiatives, research tracks &amp; roadmap programs</p>
     </div>
     <div class="pcards">
-      <div class="card">
+      <a class="card initiative-card" href="#impact-growth-clock">
         <h3>Human / Machine GDP Split Equality</h3>
         <p>What happens when machines produce as much as people do? We track the shift from human-labor GDP toward Machine Domestic Product (GMDP), counting down to the 50/50 parity benchmark, and show who's ready when it arrives. Explore the clock→.</p>
-     <p><a href="./human-machine-gdp.html" style="color: var(--amber);">Read the full initiative</a></p>
-      </div>
-          </div>
+        <span class="initiative-card-link">Read the full initiative</span>
+      </a>
+    </div>
   </section>
+
+  <article id="impact-growth-clock" class="initiative-article" tabindex="-1" hidden aria-labelledby="initiative-title"><a href="#initiatives">← Back to Initiatives</a><h1 id="initiative-title">U.S. Impact &amp; Growth Clock</h1>
+<p>– Foretell Foundation</p>
+<p>Challenge. Machines, from superintelligent AI to robots, may stimulate the U.S. economy but also affect the ability of people to earn within certain sectors. The rate at which this occurs will differ between sectors and even between areas and ages. Currently, it is unknown where these changes will occur. Society therefore needs to detect and respond effectively to change using actual data, not future predictions.</p>
+<p>Approach. Foretell Foundation, a non-profit think tank, developed the U.S. Impact &amp; Growth Clock. This interactive public resource illustrates the likely level of production by machines, the likely level of job replacement, the potential for public backing, and the economy’s preparedness. Data is marked as either actual or modelled.</p>
+<p>Result to date. This interactive resource enables comparison between how quickly machine production could grow and the extent to which society is prepared to share out the benefits. However, its predictions remain untested. The next step is a monitoring process, built with partners, that will collate real-world information together with examples of where even our own advice has proved inaccurate.</p>
+<h2>When should we respond?</h2>
+<p>Students may wish to take out loans to study for an arts-related subject. Colleges can specify both the cost and the nature of study, but have no information on whether the entry-level jobs for graduates will still be available in four years’ time. There may initially be no advertisement for entry-level artistic positions if there is reduced demand for them. By the time data on graduate salaries and loan difficulties demonstrates change, a new cohort of students may already have begun studying.</p>
+<p>This is why Foretell has constructed the clock. Waiting for society to experience difficulty means people suffer negative consequences for which they had limited preparation. Premature intervention risks closing potentially valuable career routes and/or investing public funds in benefits that have not yet materialised. Differing sectors could also require responses at different times.</p>
+<h2>There is no consensus on the speed of change</h2>
+<p>Whether or not super-intelligence is in our future, there is currently debate about the speed, and indeed the location, of change in the workplace. Disagreement exists between those who create and those who regulate the technology.</p>
+<p>• Demis Hassabis, Chief Executive of Google DeepMind, has said AI will have ten times the impact of the Industrial Revolution, arriving ten times as quickly (Fast Company).</p>
+<p>• Sam Altman, Chief Executive of OpenAI, calls the next few years “a painful adjustment.” He explains that society is moving from managing scarcity to managing abundance, and that this would transform how capitalism has worked (Fortune).</p>
+<p>• Dario Amodei, Chief Executive of Anthropic, has described one scenario in which wealth becomes so accessible that society reaches a “universal high income” (Business Insider, via Yahoo).</p>
+<p>• Kristalina Georgieva, Managing Director of the IMF, calls the effect of AI on jobs a “slow-moving tsunami” affecting around 40% of jobs worldwide. She says young people entering the labour market are the first to worry about (Fortune).</p>
+<p>Opinions also evolve. In May 2026, Sam Altman said that entry-level white-collar job losses had been smaller than he expected (Fortune). Jensen Huang of Nvidia has argued that AI creates as many jobs as it displaces, and that recent job losses were not driven by AI (AFP, via BNN Bloomberg).</p>
+<p>As knowledgeable people continue to update their views, no single prediction should inform our response. Rather, local and current data should underpin decisions. This is the basis for the clock.</p>
+<h2>Evidence to date</h2>
+<p>Two studies highlight the uneven nature of change.</p>
+<p>In a study of 5,172 customer-service agents at one company, access to an AI assistant raised the number of issues resolved per hour by an average of 15%. Most of the benefit went to less experienced staff (Brynjolfsson, Li and Raymond, Quarterly Journal of Economics).</p>
+<p>The Stanford Digital Economy Lab analysed ADP payroll data to June 2026. It found no widespread, economy-wide job displacement. However, employment among 22- to 25-year-olds in AI-exposed occupations was 19% below where it would have been had it kept pace with less-exposed occupations. No such gap was seen among experienced workers (Stanford Digital Economy Lab). As the researchers state, these are descriptive findings, not causal inferences.</p>
+<p>The same technology produced two different signals: a tool that helped people already in a job, and a narrowing path for people trying to enter one.</p>
+<h2>What the clock displays currently</h2>
+<p>Three areas are displayed side by side: how much machines may produce, how much human work may be displaced, and how many individuals could be supported under a specified support policy.</p>
+<p>The likely extent of job replacement is shown for three, seven, ten and fifteen years’ time. A crossover point between human and machine GDP is also shown in model form, and state data is available. Economic support, capacity to absorb job losses, education and infrastructure are rated for preparedness. Showing these factors makes the underlying assumptions visible. The crossover point, the extent of job replacement and the potential support stipend are all modelled. As yet, the clock has not assessed how reliable these models are, nor whether those following its advice perform better.</p>
+<h2>Varied evidence, varied action</h2>
+<p>Ideally, the clock’s advice will adapt to the pattern observed locally.</p>
+<p>• Workers produce more while pay and hours hold up. Assess whether the gains reach workers as better pay, shorter hours or increased safety.</p>
+<p>• Experienced staff stay employed, but entry-level and graduate opportunities fall. Publish graduate employment, pay and indebtedness figures before students begin study. Pilot remunerated apprenticeships and adapt the affected parts of a course.</p>
+<p>• Jobs disappear in one sector while similar jobs open in a neighbouring one. Provide financial support and re-training linked to those roles. Build training around the skills required, then monitor employment, retention and salary outcomes.</p>
+<p>• Productivity rises but labour and household incomes fall across several sectors. Evaluate shorter working hours, financial support, direct payments and co-ownership. Illustrate the cost, the funding and the number of households helped under each.</p>
+<h2>Mechanism for determining response points</h2>
+<p>Foretell is not suggesting what the response points should be. It is proposing that an appropriate mechanism must be in place to determine them.</p>
+<p>For precisely defined processes, such as initial artistic design or claims processing, the mechanism would assess how much of the work formerly performed by humans machines now undertake. Throughout, it would track labour market change, including employment, pay, hours, and graduate and entry-level job trends. Analysis of this information would then show where response points belong. These may differ between sectors and areas, and instances of over- and under-responding could also be recognised.</p>
+<p>As changes occur at differing paces and to differing extents, a single national response point would be misleading. People experiencing earlier income reduction would already be eligible for support.</p>
+<h2>Assessing preparedness</h2>
+<p>For each sector and area, the clock would establish who can respond to change and what indicators show that the response is effective.</p>
+<p>• Private industry: Which tasks have changed? Who is still being hired? How have the pay and hours of re-employed workers evolved?</p>
+<p>• Education: How much are students borrowing? What jobs do graduates secure? Which skills still need to be taught to enable oversight and recovery?</p>
+<p>• Government: How swiftly is support granted to affected households? What proportion of publicly funded trainees obtain and keep well-paid work, in roles similar to their previous ones?</p>
+<p>• Infrastructure: Can energy, IT and communication systems sustain adoption? How rapidly can trained personnel restore critical systems if they fail?</p>
+<p>Each data point will include a source, a date and a designation of actual or modelled status. Advice will be updated as new data arrives, including when hiring recovers or when an early warning proves to have been excessive.</p>
+<h2>Ownership and beneficiaries</h2>
+<p>Private-sector machine ownership can raise productivity. Higher profits may accrue to the owner, a technology provider may charge for services, employees may benefit, or cost savings may be passed on to customers. Each of these routes affects household and federal government finances in distinct ways.</p>
+<p>RAND’s 2026 analysis indicates that, without a major increase in corporate taxation, the extra corporate profits generated by AI would not fully compensate for the loss of labour-related tax revenue. The severity depends on whether displaced workers find new work and on how AI is priced (RAND). Yale’s Budget Lab, modelling an AI-driven economic expansion, finds that total federal revenue usually rises in its scenarios, depending on the size of the expansion and how its gains are divided between capital and labour (Yale Budget Lab). Divergent assumptions underpin these contrasting conclusions, which is why the clock shows its assumptions.</p>
+<p>It would also display how a proposed citizen stipend would be financed, contrasting lost labour-related tax revenue with additional revenue raised. Spending on support, and any resulting government borrowing and interest, would be included. From a household perspective, the clock would contrast post-tax income with expenditure on necessities and debt repayments. Even with a significant price reduction, households can become worse off if their income is falling more rapidly.</p>
+<p>During the clock’s development, one option raised was that each child could be given a productive asset at birth, for example a robot that works to generate income for fundamental needs. Later in life, individuals could be free to invest in further assets. Alternatively, all children could share a collective productive asset fund. The clock could contrast these two options with a tax-financed stipend, considering acquisition and upkeep costs, investment risk, and the support a household would receive in a poor year. Children from households that own no machines are key to analysing how far each policy reaches.</p>
+<h2>Indications of success</h2>
+<p>The first practical test is to follow one sector within one area through a real-world response. Has there been a sustained change in employers’ entry-level recruitment? Have prospective students been made aware of it before incurring debt? Has an amended course or remunerated apprenticeship resulted in lasting employment? Evaluating this would allow Foretell to assess the quality of its advice. As with successful responses, an equally rigorous analysis of unsuccessful ones would be undertaken. This may involve early warnings that were excessive, response points set in the wrong place, or training programmes that failed to result in lasting employment.</p>
+<p>Over a longer timeframe, considerations will extend beyond labour. A four-day week at constant pay can appear, in terms of hours, identical to compulsory four-day working, but for an individual these are very different experiences. The clock will consider whether people can afford necessities, manage their time flexibly, develop careers and/or study, engage in artistic pursuits and participate in community activities. Such matters are the underlying reason for examining machine expansion.</p>
+<p>Foretell Foundation is a non-profit body. To submit data, trial the clock’s advice within a particular industry or area, or collaborate with us, please see our Partnership page.</p>
+<a href="#initiatives">← Back to Initiatives</a></article>
 
   <section class="page" id="p-cases" hidden>
     <div class="viewhead">
@@ -1831,41 +1951,126 @@ th.s2 {
       <p>// Field deployments and empirical impact reports</p>
     </div>
     <div class="pcards">
-      <div class="card">
-        <h3>Modeling Human / Machine GDP Split Equality</h3>
-        <p><b>Challenge:</b> Static forecasts ignore physical grid, transformer, and labor-offset bottlenecks.</p>
-        <p><b>Approach:</b> Linked capital velocity and displacement telemetry to a dependency-weighted 50/50 crossover model.</p>
-        <p><b>Result:</b> Dynamic tracking across 4 readiness pillars toward the $41.2T parity horizon.</p>
-      </div>
-      <div class="card">
-        <h3 class="ph">[Case study title]</h3>
-        <p><b>Challenge:</b> <span class="ph">[What the deployment required]</span></p>
-        <p><b>Approach:</b> <span class="ph">[Methodology applied]</span></p>
-        <p><b>Result:</b> <span class="ph">[Measured outcome]</span></p>
-      </div>
+      <a class="card initiative-card" href="#superintelligence-physical-economy">
+        <h3>When Superintelligence Meets the Physical Economy</h3>
+        <p>The world's top voices across tech, government, banking, healthcare, education, labor, and robotics violently clash on jobs, human control, and the timeline of what comes next.</p>
+        <span class="initiative-card-link">Read the full case study</span>
+      </a>
     </div>
   </section>
+
+  <article id="superintelligence-physical-economy" class="initiative-article" tabindex="-1" hidden aria-labelledby="case-study-title">
+    <a href="#cases">Back to Case Studies</a>
+    <h1 id="case-study-title">When Superintelligence Meets the Physical Economy</h1>
+    <p><em>Foretell Foundation</em></p>
+    <p>Superintelligence and autonomous robotics are colliding with the global economy faster than any institution is built to handle—and the people steering the future cannot agree on what happens next. Some tech and robotics builders see human-level machines, post-scarcity abundance, and optional physical labor within a decade. Some policymakers, economists, clinicians, educators, and moral leaders see widening inequality, institutional strain, and an urgent battle over human control. Across seven pillars of the economy, their forecasts diverge on what machines will be able to do, how quickly institutions will adopt them, and who will benefit.</p>
+    <h2>1. Technology</h2>
+    <ul>
+    <li><strong>Demis Hassabis — co-founder and CEO, Google DeepMind</strong> puts roughly even odds on AGI around 2030. His benchmark includes scientific creativity, learning during use, and planning over weeks. He favors coordinated safety standards as frontier capabilities advance.</li>
+    <li><strong>Sam Altman — co-founder and CEO, OpenAI</strong> expects superintelligence could eventually run a company better than any human executive. Even a system designed to follow human goals could become difficult to control, in his view. He favors shared safety thresholds and independent evaluation.</li>
+    <li><strong>Dario Amodei — co-founder and CEO, Anthropic</strong> warns that AI could disrupt or eliminate up to half of entry-level white-collar roles within one to five years, even as it expands some higher-level work. The loss of junior roles would also change how people gain experience.</li>
+    <li><strong>Satya Nadella — chairman and CEO, Microsoft</strong> ties the value of superintelligence to practical human benefits and continued human control. He favors broad access across countries, companies, and researchers to limit concentration.</li>
+    </ul>
+    <h2>2. Government</h2>
+    <p>The United States offers two distinct approaches from potential 2028 presidential contenders. France and India show how the same policy debate extends to competitiveness, access, and international cooperation.</p>
+    <ul>
+    <li><strong>JD Vance, U.S. Republican.</strong> At the 2025 Paris AI Action Summit, Vance argued that excessive regulation can slow innovation and asked whether rules backed by large incumbents would benefit the public or protect those companies. <a href="https://www.presidency.ucsb.edu/documents/remarks-the-vice-president-the-artificial-intelligence-action-summit-paris-france">Summit remarks</a></li>
+    <li><strong>Gavin Newsom, U.S. Democrat.</strong> In 2025, Newsom signed California’s Transparency in Frontier Artificial Intelligence Act. His administration argued that targeted transparency and safety requirements for frontier developers could build public trust while supporting innovation. <a href="https://www.gov.ca.gov/2025/09/29/governor-newsom-signs-sb-53-advancing-californias-world-leading-artificial-intelligence-industry/">California signing announcement</a></li>
+    <li><strong>Emmanuel Macron, France.</strong> At the 2025 Paris AI Action Summit, France promoted European AI competitiveness and co-chaired work with India on international AI governance. <a href="https://www.elysee.fr/en/emmanuel-macron/artificial-intelligence-action-summit">Summit summary</a> · <a href="https://www.elysee.fr/emmanuel-macron/2025/02/11/co-chairs-statement-on-international-artificial-intelligence-governance">Co-chairs’ statement</a></li>
+    <li><strong>Narendra Modi, India.</strong> At the 2026 India AI Impact Summit, Modi called for broader access, a greater role for the Global South, a trusted framework for data, and transparent safety standards. <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2230249&amp;lang=2&amp;reg=48">Summit remarks</a></li>
+    </ul>
+    <h2>3. Banking</h2>
+    <ul>
+    <li><strong>Jamie Dimon — chairman and CEO, JPMorgan Chase</strong> expects AI to eliminate some roles and eventually make shorter workweeks possible. He calls for employers and governments to invest in retraining and redeployment.</li>
+    <li><strong>David Solomon — chairman and CEO, Goldman Sachs</strong> expects the firm could employ more people over time if AI lets it serve more clients and creates new lines of business.</li>
+    <li><strong>Jane Fraser — CEO, Citi</strong> expects smaller teams to handle higher volumes in compliance, legal review, and customer service. She emphasizes human review and collaboration with regulators.</li>
+    <li><strong>Brian Moynihan — chair and CEO, Bank of America</strong> describes productivity gains that have helped the bank manage staffing through attrition. He ties wider use of autonomous agents to clear accountability.</li>
+    <li><strong>John Waldron — president and COO, Goldman Sachs</strong> expects agents to take on routine onboarding, accounting, and compliance tasks as banks redesign workflows.</li>
+    </ul>
+    <h2>4. Healthcare</h2>
+    <ul>
+    <li><strong>Ezekiel Emanuel — physician and bioethicist, University of Pennsylvania</strong> projects that autonomous AI could outperform both physicians working alone and physician–AI teams on some clinical tasks by 2030. He distinguishes those tasks from hands-on care.</li>
+    <li><strong>Eric Topol — founder and director, Scripps Research Translational Institute</strong> emphasizes that benchmark performance needs validation in real clinical settings. He sees a major opportunity in prevention, where AI could synthesize years of patient records to identify risk earlier.</li>
+    <li><strong>Vinod Khosla — founder, Khosla Ventures</strong> predicts AI could take on roughly 80% of doctors’ current tasks and sharply lower the cost of services such as primary care and mental health support.</li>
+    <li><strong>Bill Gates — chair, Gates Foundation, and co-founder, Microsoft</strong> anticipates wider access to diagnostic expertise and monitoring. He warns that underserved communities may miss out if deployment follows existing patterns of access. In education, he warns that heavy AI reliance may weaken independent thinking and social development.</li>
+    <li><strong>Geoffrey Hinton — professor emeritus, University of Toronto</strong> expects demand for human care to help protect skilled clinical jobs. His forecast is that higher productivity can translate into more care delivered with the same resources.</li>
+    </ul>
+    <h2>5. Education</h2>
+    <ul>
+    <li><strong>Sal Khan — founder and CEO, Khan Academy</strong> sees AI helping teachers prepare lessons and offer individualized tutoring. He also observes that many students need guidance to use a chatbot productively.</li>
+    <li><strong>Wendy Kopp — co-founder and CEO, Teach For All</strong> argues that teachers and communities should lead adoption, especially in under-resourced schools where local context shapes what works.</li>
+    <li><strong>José Manuel Barroso and Stephen Hodges — advisory board chair and CEO,</strong> <strong>respectively, Efekta Education</strong> see institutional AI tutoring platforms as a way to personalize practice in overcrowded classrooms while teachers retain responsibility for motivation and judgment.</li>
+    <li><strong>Joe Liemandt — principal, Alpha School, and founder, Trilogy</strong> proposes a more radical classroom redesign. Adaptive software teaches core subjects while adult guides focus on motivation and life skills.</li>
+    </ul>
+    <h2>6. Labor, Religion, and Economics</h2>
+    <ul>
+    <li><strong>Pope Leo XIV — head of the Roman Catholic Church</strong> argues that AI should serve human dignity and the common good. He warns that optimizing for profit can treat workers as costs and erode human agency and solidarity.</li>
+    <li><strong>Liz Shuler — president, AFL-CIO</strong> calls for worker bargaining before deployment, with protections against intrusive surveillance, automated firing, and unauthorized use of creative work or likenesses.</li>
+    <li><strong>Daron Acemoglu — Institute Professor, MIT</strong> expects modest aggregate gains over a decade because many economically valuable tasks are hard to automate reliably. He sees greater promise in tools designed to improve what workers can do.</li>
+    <li><strong>David Autor — professor of economics, MIT</strong> argues that design and policy choices will determine whether AI erodes career ladders or gives a wider range of workers access to higher-value judgment tasks.</li>
+    <li><strong>Kristalina Georgieva — managing director, International Monetary Fund</strong> highlights broad exposure to AI, especially in advanced economies, and prioritizes retraining, social safety nets, and ways for entry-level workers to gain experience.</li>
+    </ul>
+    <h2>7. Robotics and Manufacturing</h2>
+    <ul>
+    <li><strong>Jensen Huang — co-founder and CEO, Nvidia</strong> sees rapid progress in simulation, movement, and dexterity bringing robots toward human-level performance. He expects their early economic value to come from filling physically demanding roles where labor is scarce.</li>
+    <li><strong>Elon Musk — CEO, Tesla, and founder, xAI</strong> sees humanoid robots scaling to mass production and eventually taking on much of physical labor. He predicts that AI could surpass humanity’s combined intelligence around 2030. His abundance forecast depends on deploying robots at very low cost, and he proposes a government-funded high income to bridge the transition.</li>
+    <li><strong>Brett Adcock — founder and CEO, Figure AI</strong> predicts physical labor could become optional within a decade. He sees reliable performance on unfamiliar tasks and in unfamiliar settings as the main hurdle.</li>
+    <li><strong>Peggy Johnson — CEO and board chair, Agility Robotics</strong> emphasizes near-term warehouse and factory roles that are hazardous, repetitive, or hard to staff. She sees some workers moving into robot fleet management.</li>
+    <li><strong>Brad Porter — founder and CEO, Collaborative Robotics (Cobot)</strong> expects wheeled, purpose-built robots to produce measurable returns in warehouses sooner than general- purpose humanoids. His criteria are reliability, safety, and operating cost.</li>
+    </ul>
+    <h2>If These Forecasts Come True</h2>
+    <p>Imagine an America where robots do much of the lifting in factories and warehouses, people get routine medical advice without waiting weeks for an appointment, and a student can get one-on- one tutoring whenever they get stuck. Some goods and services get cheaper, and some people get hours of their week back. At the same time, a graduate may struggle to find the junior job that once opened a career, and a town built around a single plant may see that plant produce more with far fewer workers. One household gets more time together. Another wonders how it will make rent.</p>
+    <p>The federal government has awarded new money to help displaced workers train for jobs that are in demand today. But will those jobs still be there in 5, 10, 15 years? The federal programs reviewed for this case study do not set out a plan to track which jobs grow or disappear through successive waves of AI and robotics, or how education and training would need to change along the way. The United States needs a plan for the whole transition.</p>
+    <p>Foretell Foundation is a non-profit body.</p>
+    <a href="#cases">Back to Case Studies</a>
+  </article>
 
   <section class="page" id="p-board" hidden>
     <div class="viewhead">
       <h2>The Board</h2>
-      <p>// Foretell Foundation governance, leadership &amp; advisory board</p>
+      <p>// Foretell Foundation measures how much people, superintelligence, and autonomous robots each contribute to economic output. We track how those contributions change over time and what those shifts mean for jobs, livelihoods, and who benefits from economic growth.</p>
     </div>
     <div class="pcards">
-      <div class="card">
-        <h3>Our Mission</h3>
-        <p>We track how AI and robotics are displacing work, driving growth, and reshaping infrastructure, publishing the telemetry as a live public clock.</p>
-      </div>
-      <div class="card">
-        <h3><span class="ph">[Board Chair / CEO Name]</span>, Leadership</h3>
-        <p class="ph">[Governance scope, research oversight, and strategic mandate.]</p>
-      </div>
-      <div class="card">
-        <h3><span class="ph">[Board Member Name]</span>, <span class="ph">[Title]</span></h3>
-        <p class="ph">[Advisory focus and background.]</p>
-      </div>
+      <a class="card initiative-card" href="#ian-carfagna">
+        <h3>Ian Carfagna</h3>
+        <p>President</p>
+        <span class="initiative-card-link">View profile</span>
+      </a>
+      <a class="card initiative-card" href="#michael-shane-lord">
+        <h3>Michael Shane Lord</h3>
+        <p>Director of Innovation | Futurist</p>
+        <span class="initiative-card-link">View profile</span>
+      </a>
+      <a class="card initiative-card" href="#julia-maldonado">
+        <h3>Julia Maldonado</h3>
+        <p>Chief Financial Officer</p>
+        <span class="initiative-card-link">View profile</span>
+      </a>
     </div>
   </section>
+
+  <article id="ian-carfagna" class="initiative-article" tabindex="-1" hidden aria-labelledby="ian-carfagna-title">
+    <h1 id="ian-carfagna-title">Ian Carfagna</h1>
+    <p>President</p>
+    <p>Biography forthcoming.</p>
+  </article>
+
+  <article id="michael-shane-lord" class="initiative-article" tabindex="-1" hidden aria-labelledby="michael-shane-lord-title">
+    <h1 id="michael-shane-lord-title">Michael Shane Lord</h1>
+          <p><strong>Co-Founder &amp; Director of Innovation | Futurist &amp; Executive Creative Strategist</strong></p>
+          <p>Michael Lord is a Futurist, Executive Creative Strategist, and Director of Innovation with 30 years of experience bridging emerging technology, institutional strategy, and public-interest narrative. As Co-Founder and Director of Innovation at Foretell.ai (Foretell Foundation), he leads research, policy frameworks, and public education initiatives dedicated to helping individuals, educators, enterprises, and governments navigate the societal transition toward artificial intelligence, superintelligence, and autonomous robotics.</p>
+          <p>Throughout his career, Michael has specialized in translating high-complexity scientific, defense, and technological systems into clear human stories and scalable programs. Prior to launching Foretell Foundation, he spent six years as Lead Creative Strategist and Futurist for the U.S. Department of Defense, directing 12 advanced simulation, training, and robotics initiatives—including CorrSim, Robolution, and Protocol 424—with individual project budgets reaching $1.6M. Alongside those programs, he authored and executed the national Science Center Outreach Plan, partnering with U.S. science centers through co-sponsorship grants to build interactive STEM exhibits, and directed seven international documentaries filmed worldwide under strict security protocols.</p>
+          <p>His work at the intersection of aerospace, frontier technology, and public engagement includes serving as a Marketing &amp; Advertising Director and Futurist consultant for NASA, where he spearheaded an atmospheric telemetry robotics initiative during live rocket launches, produced the History Channel documentary Making of Mission: SPACE, directed zero-gravity media initiatives alongside Buzz Aldrin, and created NASA Comic Comics to bring aerospace and STEM literacy to younger audiences.</p>
+          <p>In the enterprise technology sector, Michael served for three years as Executive Creative Director and Futurist for Intel Corporation, orchestrating the launch and scaling of Intel Retail Edge into a global associate advocacy ecosystem while writing and directing original interactive games, a 17-episode animated series, and The Edge weekly technology broadcast. At Microsoft Corporation, he served for two years as Ideation Director and Creative Director, developing interactive media concepts, game integrations, and a seven-part global documentary series translating leadership transformation and enterprise software into human-centered narratives.</p>
+          <p>Michael’s background also spans eight years as a Creative Director and Startup Strategist at The Walt Disney Company, where he served as a founding creative force for Adventures by Disney and Disney Institute and led over 40 immersive experience projects alongside Walt Disney Imagineers. As an executive producer and media strategist, he created and directed flagship educational and digital properties—including green-screen 3D educational programming starring LeVar Burton and the Moms Homeroom series for Kellogg’s and MSN.com, which generated 72 million unique visitors annually—in addition to directing major network specials and live broadcasts across ABC, CBS, PBS, and UPN.</p>
+          <p>Earlier in his career, Michael spent two and a half years as an instructor at Full Sail University, mentoring emerging creators in game design theory, narrative architecture, and film production, and developing original coursework (Creative Action) rooted in systems thinking and observable impact. He has served on civic and economic development committees across Central Ohio and Central Florida to advance regional innovation, media infrastructure, and youth STEM education. His work has been recognized with the Department of Defense Innovation in Simulation Award, a Crystal Reel Award, and multiple Telly Awards.</p>
+  </article>
+
+  <article id="julia-maldonado" class="initiative-article" tabindex="-1" hidden aria-labelledby="julia-maldonado-title">
+    <h1 id="julia-maldonado-title">Julia Maldonado</h1>
+    <p>Chief Financial Officer</p>
+    <p>Biography forthcoming.</p>
+  </article>
 
   <section class="page" id="p-partnership" hidden>
     <div class="viewhead">
@@ -2008,6 +2213,49 @@ th.s2 {
 
   if (barEl) {
     barEl.addEventListener('scroll', syncNavScrollIndicator, { passive: true });
+    var menuDrag = null;
+    var suppressMenuClick = false;
+
+    barEl.addEventListener('pointerdown', function(e) {
+      suppressMenuClick = false;
+      if (e.pointerType !== 'mouse' || e.button !== 0 || barEl.scrollWidth <= barEl.clientWidth + 1) return;
+      menuDrag = { id: e.pointerId, x: e.clientX, left: barEl.scrollLeft, active: false };
+    });
+
+    barEl.addEventListener('pointermove', function(e) {
+      if (!menuDrag || e.pointerId !== menuDrag.id) return;
+      var delta = e.clientX - menuDrag.x;
+      if (!menuDrag.active) {
+        if (Math.abs(delta) < 6) return;
+        menuDrag.active = true;
+        suppressMenuClick = true;
+        barEl.setPointerCapture(e.pointerId);
+        barEl.classList.add('is-dragging');
+      }
+      barEl.scrollTo({ left: menuDrag.left - delta, behavior: 'instant' });
+    });
+
+    function finishMenuDrag(e) {
+      if (!menuDrag || e.pointerId !== menuDrag.id) return;
+      menuDrag = null;
+      barEl.classList.remove('is-dragging');
+    }
+
+    barEl.addEventListener('pointerup', finishMenuDrag);
+    barEl.addEventListener('pointercancel', finishMenuDrag);
+    barEl.addEventListener('lostpointercapture', finishMenuDrag);
+    barEl.addEventListener('pointerleave', function(e) {
+      if (menuDrag && !menuDrag.active) finishMenuDrag(e);
+    });
+    barEl.addEventListener('dragstart', function(e) {
+      if (menuDrag) e.preventDefault();
+    });
+    barEl.addEventListener('click', function(e) {
+      if (!suppressMenuClick || e.detail === 0) return;
+      suppressMenuClick = false;
+      e.preventDefault();
+      e.stopPropagation();
+    }, true);
   }
 
   function syncShutterBounds() {
@@ -2025,17 +2273,38 @@ th.s2 {
     setTimeout(syncNavScrollIndicator, 180);
   }
 
+  var articlePages = [
+    ['initiatives', document.getElementById('impact-growth-clock')],
+    ['cases', document.getElementById('superintelligence-physical-economy')],
+    ['board', document.getElementById('ian-carfagna')],
+    ['board', document.getElementById('michael-shane-lord')],
+    ['board', document.getElementById('julia-maldonado')]
+  ];
+
+  function findArticlePage(id) {
+    return articlePages.find(function(page) { return page[1].id === id; });
+  }
+
   function applyRoute(id) {
+    var articlePage = findArticlePage(id);
+    var navId = articlePage ? articlePage[0] : id;
     var activeLink = null;
+    articlePages.forEach(function(page) {
+      page[1].hidden = page !== articlePage;
+    });
     PAGES.forEach(function(p) {
       p[2].hidden = p[0] !== id;
-      if (p[0] === id) {
+      if (p[0] === navId) {
         p[3].setAttribute('aria-current', 'page');
         activeLink = p[3];
       } else {
         p[3].removeAttribute('aria-current');
       }
     });
+    if (articlePage) {
+      articlePage[1].focus({ preventScroll: true });
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
     syncShutterBounds();
     requestAnimationFrame(function() {
       centerActiveNavButton(activeLink);
@@ -2053,7 +2322,7 @@ th.s2 {
     if (!id) {
       try { id = location.hash.slice(1); } catch (e) {}
     }
-    if (!PAGES.some(function(p) { return p[0] === id; })) {
+    if (!findArticlePage(id) && !PAGES.some(function(p) { return p[0] === id; })) {
       id = 'home';
     }
     clearTimeout(closingTimer);
