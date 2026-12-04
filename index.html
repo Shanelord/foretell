@@ -2527,50 +2527,30 @@ th.s2 {
     try {
       ensureAudio();
       if (!audioCtx) return;
-      var t = audioCtx.currentTime;
-      var osc = audioCtx.createOscillator();
-      var gain = audioCtx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(1320, t);
-      osc.frequency.setValueAtTime(1760, t + 0.03);
-      gain.gain.setValueAtTime(0.05, t);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.08);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(t);
-      osc.stop(t + 0.085);
-    } catch (e) {}
-  }
-
-  function sfxShutter(opening) {
-    try {
-      ensureAudio();
-      if (!audioCtx) return;
-      var t = audioCtx.currentTime;
-      var sz = Math.floor(audioCtx.sampleRate * 0.16);
-      var buffer = audioCtx.createBuffer(1, sz, audioCtx.sampleRate);
-      var data = buffer.getChannelData(0);
-      for (var i = 0; i < sz; i++) {
-        data[i] = Math.random() * 2 - 1;
+      var now = audioCtx.currentTime;
+      var length = Math.ceil(audioCtx.sampleRate * 0.015);
+      var buffer = audioCtx.createBuffer(1, length, audioCtx.sampleRate);
+      var samples = buffer.getChannelData(0);
+      for (var i = 0; i < samples.length; i++) {
+        samples[i] = Math.random() * 2 - 1;
       }
+
       var noise = audioCtx.createBufferSource();
       noise.buffer = buffer;
 
       var filter = audioCtx.createBiquadFilter();
       filter.type = 'bandpass';
-      filter.Q.value = 4.5;
-      filter.frequency.setValueAtTime(opening ? 450 : 1400, t);
-      filter.frequency.exponentialRampToValueAtTime(opening ? 1600 : 380, t + 0.15);
+      filter.frequency.setValueAtTime(2400, now);
+      filter.Q.setValueAtTime(3.5, now);
 
       var gain = audioCtx.createGain();
-      gain.gain.setValueAtTime(0.07, t);
-      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+      gain.gain.setValueAtTime(0.25, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.015);
 
       noise.connect(filter);
       filter.connect(gain);
       gain.connect(audioCtx.destination);
-      noise.start(t);
-      noise.stop(t + 0.16);
+      noise.start(now);
     } catch (e) {}
   }
 
@@ -2586,6 +2566,7 @@ th.s2 {
           window.history.replaceState(null, '', '#' + p[0]);
         }
       } catch (e) {}
+      sfxClick();
       route(p[0]);
     });
     nav.appendChild(a);
