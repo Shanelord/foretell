@@ -1353,15 +1353,9 @@ th.s2 {
   text-decoration: none;
 }
 
-.initiative-card-link,
-.initiative-article > a {
-  color: var(--amber);
-  text-decoration: underline;
-}
-
-.initiative-card-link {
-  display: inline-block;
-  margin-top: 12px;
+.initiative-card-cue {
+  color: #fff;
+  font-weight: 400;
 }
 
 .initiative-card:hover,
@@ -1893,13 +1887,12 @@ th.s2 {
     <div class="pcards">
       <a class="card initiative-card" href="#impact-growth-clock">
         <h3>Human / Machine GDP Split Equality</h3>
-        <p>What happens when machines produce as much as people do? We track the shift from human-labor GDP toward Machine Domestic Product (GMDP), counting down to the 50/50 parity benchmark, and show who's ready when it arrives. Explore the clock→.</p>
-        <span class="initiative-card-link">Read the full initiative</span>
+        <p>What happens when machines produce as much as people do? We track the shift from human-labor GDP toward Machine Domestic Product (GMDP), counting down to the 50/50 parity benchmark, and show who's ready when it arrives. Explore the clock→. <span class="initiative-card-cue">Tap to read.</span></p>
       </a>
     </div>
   </section>
 
-  <article id="impact-growth-clock" class="initiative-article" tabindex="-1" hidden aria-labelledby="initiative-title"><a href="#initiatives">← Back to Initiatives</a><h1 id="initiative-title">U.S. Impact &amp; Growth Clock</h1>
+  <article id="impact-growth-clock" class="initiative-article" tabindex="-1" hidden aria-labelledby="initiative-title"><h1 id="initiative-title">U.S. Impact &amp; Growth Clock</h1>
 <p>– Foretell Foundation</p>
 <p>Challenge. Machines, from superintelligent AI to robots, may stimulate the U.S. economy but also affect the ability of people to earn within certain sectors. The rate at which this occurs will differ between sectors and even between areas and ages. Currently, it is unknown where these changes will occur. Society therefore needs to detect and respond effectively to change using actual data, not future predictions.</p>
 <p>Approach. Foretell Foundation, a non-profit think tank, developed the U.S. Impact &amp; Growth Clock. This interactive public resource illustrates the likely level of production by machines, the likely level of job replacement, the potential for public backing, and the economy’s preparedness. Data is marked as either actual or modelled.</p>
@@ -1949,7 +1942,7 @@ th.s2 {
 <p>The first practical test is to follow one sector within one area through a real-world response. Has there been a sustained change in employers’ entry-level recruitment? Have prospective students been made aware of it before incurring debt? Has an amended course or remunerated apprenticeship resulted in lasting employment? Evaluating this would allow Foretell to assess the quality of its advice. As with successful responses, an equally rigorous analysis of unsuccessful ones would be undertaken. This may involve early warnings that were excessive, response points set in the wrong place, or training programmes that failed to result in lasting employment.</p>
 <p>Over a longer timeframe, considerations will extend beyond labour. A four-day week at constant pay can appear, in terms of hours, identical to compulsory four-day working, but for an individual these are very different experiences. The clock will consider whether people can afford necessities, manage their time flexibly, develop careers and/or study, engage in artistic pursuits and participate in community activities. Such matters are the underlying reason for examining machine expansion.</p>
 <p>Foretell Foundation is a non-profit body. To submit data, trial the clock’s advice within a particular industry or area, or collaborate with us, please see our Partnership page.</p>
-<a href="#initiatives">← Back to Initiatives</a></article>
+</article>
 
   <section class="page" id="p-cases" hidden>
     <div class="viewhead">
@@ -1959,14 +1952,25 @@ th.s2 {
     <div class="pcards">
       <a class="card initiative-card" href="#superintelligence-physical-economy">
         <h3>When Superintelligence Meets the Physical Economy</h3>
-        <p>The world's top voices across tech, government, banking, healthcare, education, labor, and robotics violently clash on jobs, human control, and the timeline of what comes next.</p>
-        <span class="initiative-card-link">Read the full case study</span>
+        <p>The world's top voices across tech, government, banking, healthcare, education, labor, and robotics violently clash on jobs, human control, and the timeline of what comes next. <span class="initiative-card-cue">Tap to read.</span></p>
+      </a>
+      <a class="card initiative-card" href="#future-of-information">
+        <h3>The Future of Information</h3>
+        <p>Tracing claims in a superintelligent world, blockchain style <span class="initiative-card-cue">Tap to read.</span></p>
+      </a>
+      <a class="card initiative-card" href="#next-citizen-scientist">
+        <h3>The NEXT Citizen Scientist</h3>
+        <p>What the public does when AI can do most of the analysis. <span class="initiative-card-cue">Tap to read.</span></p>
+      </a>
+      <a class="card initiative-card" href="#child-futurist">
+        <h3>The Child Futurist</h3>
+        <p>A case study on why the next world should be designed with the people who will live in it. <span class="initiative-card-cue">Tap to read.</span></p>
       </a>
     </div>
   </section>
 
   <article id="superintelligence-physical-economy" class="initiative-article" tabindex="-1" hidden aria-labelledby="case-study-title">
-    <a href="#cases">Back to Case Studies</a>
+
     <h1 id="case-study-title">When Superintelligence Meets the Physical Economy</h1>
     <p><em>Foretell Foundation</em></p>
     <p>Superintelligence and autonomous robotics are colliding with the global economy faster than any institution is built to handle—and the people steering the future cannot agree on what happens next. Some tech and robotics builders see human-level machines, post-scarcity abundance, and optional physical labor within a decade. Some policymakers, economists, clinicians, educators, and moral leaders see widening inequality, institutional strain, and an urgent battle over human control. Across seven pillars of the economy, their forecasts diverge on what machines will be able to do, how quickly institutions will adopt them, and who will benefit.</p>
@@ -2028,7 +2032,215 @@ th.s2 {
     <p>Imagine an America where robots do much of the lifting in factories and warehouses, people get routine medical advice without waiting weeks for an appointment, and a student can get one-on- one tutoring whenever they get stuck. Some goods and services get cheaper, and some people get hours of their week back. At the same time, a graduate may struggle to find the junior job that once opened a career, and a town built around a single plant may see that plant produce more with far fewer workers. One household gets more time together. Another wonders how it will make rent.</p>
     <p>The federal government has awarded new money to help displaced workers train for jobs that are in demand today. But will those jobs still be there in 5, 10, 15 years? The federal programs reviewed for this case study do not set out a plan to track which jobs grow or disappear through successive waves of AI and robotics, or how education and training would need to change along the way. The United States needs a plan for the whole transition.</p>
     <p>Foretell Foundation is a non-profit body.</p>
-    <a href="#cases">Back to Case Studies</a>
+  </article>
+
+  <article id="future-of-information" class="initiative-article" tabindex="-1" hidden aria-labelledby="future-of-information-title">
+
+    <h1 id="future-of-information-title">The Future of Information</h1>
+    <p><em>Tracing claims in a superintelligent world</em></p>
+    <p><em>Foretell Foundation</em></p>
+    <p>A fake Walmart press release moved the price of Litecoin. A campaign ad trimmed a senator&#x27;s sentence until it meant the opposite. Both raise the same question: what if anyone could trace a claim to its source before acting on it?</p>
+    <h2>The idea</h2>
+    <p>Select a sentence in any article, video, post, or AI answer and tap <strong>Trace this claim</strong>. You see the earliest known source, the records that support or challenge the claim, how the wording changed along the way, who amplified it, and whether a correction followed.</p>
+    <p>The system does not decide what is true for you. It shows you where a claim came from, how it spread, who stood behind it, and what they stood to gain. You make the call.</p>
+    <h2>Three layers</h2>
+    <p><strong>The AI layer</strong> reads claims and maps how they connect. It aligns an original interview with its translation, finds the clip inside the full recording, and shows the exact point where <em>might</em> became <em>will</em>. It also exposes false corroboration: six articles that agree may all trace back to one unnamed source. That is six publications and one evidentiary trail.</p>
+    <p><strong>The ledger layer</strong> is a shared record copied across many independent computers. It logs a cryptographic fingerprint of each version of a piece of content, who signed it, when it was registered, and which earlier version it revises. The computers agree on which entries are valid and in what order, so no single party can quietly rewrite the history. Anyone can verify it.</p>
+    <p><strong>The evidence layer</strong> holds the original material in news archives and public repositories, some under controlled access to protect eyewitnesses and confidential sources. Only fingerprints and signatures go on the ledger, not sensitive originals.</p>
+    <h2>What the ledger locks in, and what it doesn&#x27;t</h2>
+    <p>The ledger does not lock in truth. A liar can sign a false claim. What it locks in is the <strong>record</strong>:</p>
+    <ul>
+    <li>what was published, and when</li>
+    <li>who signed it</li>
+    <li>where the original is stored</li>
+    <li>how it spread, and who revised, rated, or disputed it</li>
+    </ul>
+    <p>The blockchain does not check content against multiple sources. Many nodes agree on the <em>record</em>, which protects it from tampering. Judging the <em>content</em> is the job of the AI and human reviewers, whose assessments are also signed and logged, so every rating can be challenged and every revision is visible.</p>
+    <p>Why a ledger rather than one trusted database? Because the parties involved (publishers, archives, fact-checkers, governments) do not fully trust each other, and none should be able to edit the history alone.</p>
+    <h2>Three assessments, kept separate</h2>
+    <div class="tablewrap"><table aria-label="Three assessments" style="min-width: 0; border-spacing: 0;">
+      <thead><tr><th scope="col">Question</th><th scope="col">What it shows</th></tr></thead>
+      <tbody><tr><th scope="row">Source</th><td style="white-space: normal;">Who published or signed this? How far back can the origin be verified? What do they gain beyond informing: ownership, sponsors, financial stakes, paid promotion? Disclosed interests are labeled separately from inferred ones.</td></tr>
+      <tr><th scope="row">Evidence</th><td style="white-space: normal;">What supports the specific claim, what contradicts it, and what remains unknown? Ratings: Supported, Unresolved, Conflicting, Misleading in context, Contradicted.</td></tr>
+      <tr><th scope="row">Distribution</th><td style="white-space: normal;">Who repeated, promoted, investigated, or corrected it, and how did this version reach you?</td></tr></tbody>
+    </table></div>
+    <p>Where a trail stops, the system says so, for example &quot;earliest known copy, observed on this date.&quot;</p>
+    <h2>Case one: the Walmart–Litecoin release</h2>
+    <p>On September 13, 2021, a press release distributed through GlobeNewswire claimed Walmart would accept Litecoin. The price rose nearly 30%. CoinDesk later acknowledged that it had initially reported the release at face value. GlobeNewswire withdrew the release, and Walmart said it had no relationship with Litecoin.</p>
+    <p>The claim did not start with Walmart. It started with a document submitted in Walmart&#x27;s name through a real distributor.</p>
+    <ul>
+    <li><strong>At publication:</strong> the wire was verifiable as the distributor, but no Walmart signature or independent confirmation existed. The partnership claim would have shown as <strong>Unresolved</strong>.</li>
+    <li><strong>During the surge:</strong> stories built on the release would have grouped into one trail. Price movement was real, but it showed what traders believed, not what Walmart had authorized.</li>
+    <li><strong>After the denial:</strong> Walmart&#x27;s statement and the wire&#x27;s withdrawal attach to the original claim, which becomes <strong>Contradicted</strong>, with the reason and time of the change preserved.</li>
+    </ul>
+    <p>The system would not have stopped every trade. It would have shown, while the price was rising, that the supposed announcement had no confirmed author.</p>
+    <p>This depends on adoption. Walmart would need a registered signing key beforehand for its absence from the record to mean anything.</p>
+    <h2>Case two: a senator&#x27;s words and vote</h2>
+    <p>A hypothetical ad says a senator voted against disaster relief. It plays the clip &quot;I would vote against this bill,&quot; and the roll call shows a no vote. Both look like proof.</p>
+    <ul>
+    <li><strong>What was said:</strong> the full recording shows the sentence began, &quot;If the emergency funding is removed...&quot; The omitted condition is highlighted.</li>
+    <li><strong>What was voted on:</strong> the roll call links to the exact bill version. The senator opposed the larger package but backed a narrower emergency-aid measure that week. &quot;Voted against the package&quot; is <strong>Supported</strong>. &quot;Opposed disaster aid&quot; is <strong>Misleading in context</strong>.</li>
+    <li><strong>Why:</strong> the senator blamed an unrelated spending provision. The system checks whether it was in the version voted on and whether the senator tried to remove it. A claim about donor influence would need its own evidence: a disclosed contribution proves a payment, not a motive.</li>
+    <li><strong>How it spread:</strong> who sponsored the ad, which accounts repeated it, and which reports restored the missing condition. If the campaign swaps the clip, the archived fingerprint proves what originally aired.</li>
+    </ul>
+    <p>In Walmart&#x27;s case the missing piece was authorization. Here, a genuine clip and an accurate vote still left out the facts a voter needed most.</p>
+    <h2>Limits and risks</h2>
+    <ul>
+    <li><strong>Trust moves.</strong> Readers must now trust the raters. Public rules, competing assessments, and audits of coverage, error rates, and bias are essential.</li>
+    <li><strong>Selection bias.</strong> A system that reviews one party or language far more than others distorts the picture, even if every individual rating is fair.</li>
+    <li><strong>Privacy.</strong> Distribution data must be used in privacy-preserving ways, and sensitive originals stay off the ledger.</li>
+    <li><strong>Gaming.</strong> Bad actors will flood the system with signed junk, so signer identity must be verified, not just present.</li>
+    <li><strong>Gaps.</strong> Private messages and deleted originals cannot always be traced.</li>
+    </ul>
+    <h2>What this changes</h2>
+    <p>Today we see a claim and guess at its history. In this future, the history is one tap away: the source, the evidence, the spread, and the stakes of everyone involved. The system&#x27;s value is not that it tells you what to believe. It lets you check for yourself at the moment of decision.</p>
+    <p>Foretell Foundation is a non-profit body.</p>
+  </article>
+
+  <article id="next-citizen-scientist" class="initiative-article" tabindex="-1" hidden aria-labelledby="next-citizen-scientist-title">
+    <h1 id="next-citizen-scientist-title">The NEXT Citizen Scientist</h1>
+    <p><em>What the public does when AI can do most of the analysis</em></p>
+    <p><em>Foretell Foundation</em></p>
+    <p>Citizen science is research in which members of the public help answer scientific questions. What makes it science is a shared method: people record what they observe, follow agreed procedures, and produce evidence others can check and use. The best projects also let participants help decide which questions are worth asking.</p>
+    <p>Superintelligence changes what that participation is worth. Much of today&#x27;s volunteer work is analysis: labeling images, matching patterns, sorting data. Machines are getting good at all of it. What they cannot supply is local knowledge, physical presence, and the judgment of people who live with the problem.</p>
+    <h2>A coastal town</h2>
+    <p>Residents notice that water reaches their doorsteps in storms that once left their street dry. The harbor tide gauge shows how high the sea rose there. It says little about which intersection flooded first, how long the water stayed, or whether flooding began before the tide peaked.</p>
+    <p>The question that matters to them is specific: <em>What combination of tide and rainfall cuts off the</em> <em>route to our school?</em></p>
+    <p>In a future project, residents work with a hydrologist and an AI assistant to design a way to find out. They choose fixed observation points, photograph the same depth markers, and record when each street is passable. Dry-day observations matter too. If two storms bring similar tides but only one closes the road, that difference is something to investigate.</p>
+    <p>The AI compares thousands of observations against tide and rainfall records, flags unreadable photos, and points out where evidence is thin. Then a resident notices what the system missed: one camera faces a low driveway where water pools long before it reaches the road. Fixing that changes which storms count as closures.</p>
+    <p>Residents helped frame the question, gather the evidence, challenge an interpretation, and decide what to measure next.</p>
+    <h2>Citizen scientists today</h2>
+    <div class="tablewrap"><table style="min-width: 0; border-spacing: 0;">
+      <thead><tr><th scope="col">Project</th><th scope="col">What the public contributes</th><th scope="col">What AI changes</th></tr></thead>
+      <tbody><tr><th scope="row">Stall Catchers</th><td style="white-space: normal;">Volunteers judge short microscope recordings for stalled blood flow in vessels, supporting Alzheimer&#x27;s research.</td><td style="white-space: normal;">Classification is the kind of task AI increasingly handles. Humans shift toward edge cases and checking the machine.</td></tr>
+      <tr><th scope="row">EVE Online&#x27;s Project Discovery</th><td style="white-space: normal;">Players outline clusters of cells in research data, helping scientists study the immune system and train AI models.</td><td style="white-space: normal;">Volunteer labels already train the models that may replace routine labeling.</td></tr>
+      <tr><th scope="row">Phylo</th><td style="white-space: normal;">Players rearrange colored blocks representing genetic sequences, improving alignments a computer has already attempted.</td><td style="white-space: normal;">Puzzle-style tasks can be absorbed once algorithms catch up.</td></tr>
+      <tr><th scope="row">Folding@home</th><td style="white-space: normal;">Volunteers donate idle computing time to molecular simulations.</td><td style="white-space: normal;">Needs no human judgment. Value depends on compute, not insight.</td></tr>
+      <tr><th scope="row">Borderlands Science</th><td style="white-space: normal;">Over four million players solved more than 135 million puzzles built from microbial genetic data. Combined solutions improved estimates of how the microbes were related compared with the computational methods tested.</td><td style="white-space: normal;">Proof that crowds can beat algorithms today, and a test of how long that lasts.</td></tr></tbody>
+    </table></div>
+    <p>The pattern: projects that ask people to <em>process</em> data are the most exposed. Projects that ask people to <em>observe, question, and decide</em> are the least.</p>
+    <h2>Where superintelligence fits</h2>
+    <p>As AI systems scale toward superintelligence, a citizen scientist could ask a question in plain language and get several credible ways to answer it. In the coastal town, the system might compare competing explanations, identify which observation would best tell them apart, and explain its reasoning in terms residents can challenge.</p>
+    <p>Its most useful output might be a simple request: <em>During the next storm, can someone safely</em> <em>observe this intersection an hour before high tide?</em></p>
+    <p>Even a highly capable system depends on someone who knows the place, recognizes what matters, and collects evidence that does not yet exist. Three roles stay human:</p>
+    <ul>
+    <li><strong>Asking.</strong> Deciding which problems deserve study, especially ones researchers have not noticed.</li>
+    <li><strong>Observing.</strong> Being physically present to gather data no database holds.</li>
+    <li><strong>Challenging.</strong> Catching what the model misses, because the people closest to the problem see what the data leaves out.</li>
+    </ul>
+    <h2>Who owns the findings</h2>
+    <p>If residents supply years of observations, they should be able to inspect the analysis, correct the record, and use the findings themselves. This is the real dividing line between participation and free labor.</p>
+    <p>A project built on that principle would give contributors:</p>
+    <ul>
+    <li>open access to the data and the analysis built from it</li>
+    <li>a way to flag and fix errors in the record</li>
+    <li>credit, visible in the published results</li>
+    <li>the right to take findings to their town council, a regulator, or a court</li>
+    </ul>
+    <p>The same traceability idea from the previous case study applies here: a signed, versioned record of who observed what, when, and how the analysis changed, so everyone examines the same evidence.</p>
+    <h2>Risks</h2>
+    <ul>
+    <li><strong>Who participates.</strong> Projects can over-sample people with time, devices, and interest. Flooding data from wealthy streets alone would mislead.</li>
+    <li><strong>Data quality.</strong> Volunteers vary in training and equipment. Methods and checks must be built in, not assumed.</li>
+    <li><strong>Safety.</strong> Observing a storm should never mean standing in floodwater.</li>
+    <li><strong>Extraction.</strong> If AI replaces the tasks volunteers once did, projects may keep their data and drop their people.</li>
+    <li><strong>Overtrust.</strong> A fluent AI explanation can discourage residents from challenging it, which is exactly the role they are needed for. Assistants should surface their uncertainty and present two competing interpretations instead of one confident answer.</li>
+    </ul>
+    <h2>Reducing the risks</h2>
+    <p>People lead on the risks that depend on judgment and power. AI helps with scale and speed, but it cannot be the only safeguard, because some risks come from AI itself.</p>
+    <div class="tablewrap"><table style="min-width: 0; border-spacing: 0;">
+      <thead><tr><th scope="col">Risk</th><th scope="col">What people do</th><th scope="col">What AI does</th></tr></thead>
+      <tbody><tr><th scope="row">Who participates</th><td style="white-space: normal;">Recruit through schools, libraries, and neighborhood groups; lend equipment.</td><td style="white-space: normal;">Spots streets and groups with no observers, so recruiting goes where the gaps are.</td></tr>
+      <tr><th scope="row">Data quality</th><td style="white-space: normal;">Train volunteers and agree on methods before collecting.</td><td style="white-space: normal;">Flags unreadable photos, outliers, and inconsistent readings in real time.</td></tr>
+      <tr><th scope="row">Safety</th><td style="white-space: normal;">Set rules such as fixed, dry observation spots; residents know which locations are risky.</td><td style="white-space: normal;">Suggests safer vantage points from maps and forecasts.</td></tr>
+      <tr><th scope="row">Extraction</th><td style="white-space: normal;">Negotiate ownership terms upfront: open data, credit, the right to use findings. Funders and regulators can require them.</td><td style="white-space: normal;">Little. This is a question of power, not computation.</td></tr>
+      <tr><th scope="row">Overtrust</th><td style="white-space: normal;">Keep the habit of challenging the model, and reward it by logging every resident correction.</td><td style="white-space: normal;">Shows its uncertainty and offers competing explanations.</td></tr></tbody>
+    </table></div>
+    <p>Neither is enough alone. Nobody should check an AI&#x27;s work using only that same AI. Independent audits, open data, and a verifiable record of who observed what and how the analysis changed let outside parties catch what the system or its operators miss.</p>
+    <h2>What this changes</h2>
+    <p>The old model asked the public to help process data researchers already had. The new one asks them to help decide what to study, collect what no one else can, and hold the analysis to account. The people who first noticed water at their doorsteps can carry a question all the way from a neighborhood observation to a finding their town can act on.</p>
+    <p>Foretell Foundation is a non-profit body.</p>
+  </article>
+
+  <article id="child-futurist" class="initiative-article" tabindex="-1" hidden aria-labelledby="child-futurist-title">
+    <h1 id="child-futurist-title">The Child Futurist</h1>
+    <p><em>A case study on why the next world should be designed with the people who will live in it</em></p>
+    <p><em>Foretell Foundation</em></p>
+    <h2>The premise</h2>
+    <p>If advanced AI makes almost anything buildable, the hard question stops being <em>how</em>. It becomes <strong>what is worth building, and for whom.</strong> That is a question about wants, values and fairness, and the people with the longest stake in the answer are the ones with the least say: children.</p>
+    <p>This case study argues that children ages 6-11 are an underused source of futurist thinking. It also proposes a way to hear from them: a spoken interview, run by a character the child builds.</p>
+    <h2>Where the idea starts</h2>
+    <p>A popular claim says people are never more creative than when they are young. The best-known version is George Land&#x27;s reported finding that 98% of young children score at &quot;genius level&quot; on a creativity test, against 2% of adults.</p>
+    <p>That figure traces to a 1992 book (<em>Breakpoint and Beyond</em>) and a TEDx talk. I could not find a peer-reviewed publication of the data, and sources disagree on the children&#x27;s ages. Land&#x27;s scoring method was never published. <strong>This study treats the claim as a starting hypothesis, not as</strong> <strong>evidence.</strong></p>
+    <h2>What the research does support</h2>
+    <p><em>From memory. Verify each point before publishing.</em></p>
+    <ul>
+    <li><strong>Less fixation.</strong> Younger children are less locked into an object&#x27;s standard use. In functional-fixedness studies, 5-year-olds outperformed 7-year-olds at finding novel uses.</li>
+    <li><strong>Wider exploration.</strong> Alison Gopnik&#x27;s work argues that young children explore and entertain unusual hypotheses more readily than adults.</li>
+    <li><strong>The mid-childhood dip.</strong> Torrance&#x27;s studies found drops in some creativity measures around ages 9-10, often tied to social conformity.</li>
+    <li><strong>The complication.</strong> Meta-analyses of divergent thinking generally show scores <em>rising</em> across school years. Adults also bring knowledge, which real creative work needs.</li>
+    </ul>
+    <p><strong>The refined hypothesis:</strong> Children are not more creative overall. They carry fewer <em>adult</em> constraints: less fixation on how things must work, less fear of looking foolish, less habit of filtering ideas for feasibility before saying them. Adult expertise and child exploration are different resources, and a future-building process needs both.</p>
+    <p>Children are not bias-free. They absorb stereotypes, copy peers and borrow from cartoons and games. The claim is <em>different</em>, not <em>pure</em>.</p>
+    <h2>Why this matters more in a superintelligent world</h2>
+    <p><strong>1. The bottleneck moves from &quot;how&quot; to &quot;what.&quot;</strong> Ideas have historically died because they were hard or expensive to build. If that constraint weakens, the scarce input is knowing what deserves to exist. Whoever supplies the wishes shapes the world.</p>
+    <p><strong>2. The inheritors are not in the room.</strong> Today&#x27;s 6-11 year olds will spend most of their lives in the world being designed now. Article 12 of the UN Convention on the Rights of the Child already recognizes a child&#x27;s right to be heard on matters affecting them. Almost no technology process applies it.</p>
+    <p><strong>3. Experts are anchored to the old world.</strong> Expertise optimizes for the world the expert learned. When conditions change fast, &quot;that&#x27;s impossible&quot; becomes a habit rather than a fact. A child has not yet learned which things are off the table.</p>
+    <p><strong>4. Children see what adults design around.</strong> A child notices who is left out of a game, which part of a playground is unusable, and what a grandparent can no longer do. Powerful technology should be pointed at needs like these, and adults often miss them.</p>
+    <p><strong>5. Fairness is an early, plain-spoken signal.</strong> Children react strongly to &quot;that&#x27;s not fair.&quot; In a world of powerful systems, an unpolished sense of fairness is a useful input to hear before the polish arrives.</p>
+    <h2>The role: the child futurist</h2>
+    <p>A futurist imagines plausible futures and asks which are worth steering toward. The child futurist does the same from a different position: <strong>the person who will be the age of today&#x27;s decision-</strong> <strong>makers when the consequences arrive.</strong></p>
+    <p>The prompt that frames the role:</p>
+    <p><em>When you&#x27;re as old as your grown-up, what do you wish someone had invented?</em></p>
+    <p>It works because a 6-year-old can&#x27;t picture 2045 but can picture being the age of the adult beside them. It makes the future personal. &quot;Grown-up&quot; also includes every family structure. Older children can choose whose age they mean.</p>
+    <h2>The setting: build a character, get interviewed by it</h2>
+    <p>The format borrows from a character-creator game.</p>
+    <p><strong>1.</strong> <strong>Build.</strong> The child picks one of 12 original characters and a voice. Original characters avoid licensing problems and can be designed around future themes. <strong>2.</strong> <strong>Warm up.</strong> Choosing is the practice round. The child owns the interviewer before the interview begins. <strong>3.</strong> <strong>Interview.</strong> The character asks from a fixed question bank and never improvises scoring. <strong>4.</strong> <strong>Review.</strong> Human judges watch the recordings. <strong>Why a character:</strong> One-way video screening, the adult job-test model, tends to make young children freeze or perform. A character they chose is less intimidating than an adult or a camera, and spoken answers avoid measuring typing and spelling instead of ideas.</p>
+    <p><strong>Safeguards:</strong></p>
+    <ul>
+    <li>Guardian consent and a guardian nearby</li>
+    <li>Clear privacy and deletion rules for children&#x27;s voice recordings (COPPA applies in the US)</li>
+    <li>The character says plainly that it is a helper, not a friend</li>
+    <li>A recorded, mentor-led alternative for shy kids or kids with poor internet, so confident, well-connected children don&#x27;t dominate</li>
+    <li>Drawing, model and voice-recording entries stay available</li>
+    </ul>
+    <h2>The interview (about 12 minutes)</h2>
+    <p><strong>1.</strong> <strong>Warm-up (unscored):</strong> Pick character and voice. Say hello. <strong>2.</strong> <strong>Alternate uses:</strong> &quot;What could you do with a paper cup besides drink from it?&quot; <strong>3.</strong> <strong>The wish:</strong> &quot;When you&#x27;re as old as your grown-up, what do you wish someone had invented?&quot; <strong>4.</strong> <strong>The constraint:</strong> &quot;What if it couldn&#x27;t use batteries?&quot; or &quot;What if someone with one hand had to use it?&quot; <strong>5.</strong> <strong>The test:</strong> &quot;How would you find out if it works? What might go wrong?&quot; <strong>Scoring (human raters only):</strong></p>
+    <ul>
+    <li><strong>Fluency:</strong> how many ideas</li>
+    <li><strong>Flexibility:</strong> how many different kinds of ideas</li>
+    <li><strong>Originality:</strong> how uncommon an idea is among all responses</li>
+    <li><strong>Reasoning:</strong> can the child say how it works, who it helps and how to test it</li>
+    </ul>
+    <p>Ages 6-8 and 9-11 are scored separately. Results select finalists. They are not a ranking of how creative a child is.</p>
+    <h2>Illustrative case: &quot;Maya,&quot; age 8</h2>
+    <p><em>Fictional. No real data.</em></p>
+    <p>Maya picks a fox character named Pip and a slow, calm voice. A parent sits nearby.</p>
+    <p>On the paper cup task she gives seven uses: a mouse&#x27;s hat, a drum, a telephone, a planter, a megaphone, a bird feeder, a boat for ants. That is fluency 7 across five categories, with two rare ideas.</p>
+    <p>Asked what she wishes someone had invented, Maya says she wants her grandpa to hear the birds again. Pip asks how it would work. She describes a bracelet that buzzes in a bird&#x27;s rhythm. Pip adds &quot;what if it couldn&#x27;t use batteries?&quot; and Maya, after a pause, suggests walking could power it.</p>
+    <p>Asked how she would test it, she says: <em>&quot;I&#x27;d ask Grandpa if the buzzing feels like singing or just</em> <em>annoying.&quot;</em></p>
+    <p>The invention matters less than that last answer. She named a user, a question and a criterion for success. The rater&#x27;s job is to notice that this is reasoning, and the form would have missed it.</p>
+    <h2>What society can learn</h2>
+    <p>The popular phrase &quot;the average genius child&quot; overreaches. The defensible version is stronger: <strong>the typical child has a viewpoint adults lack, and almost no one asks.</strong></p>
+    <p>A pilot could test three lessons:</p>
+    <ul>
+    <li><strong>Wishes cluster around inclusion.</strong> If many children, independently, ask for tools for someone left out, that is a signal about what a community needs.</li>
+    <li><strong>Children reason like user testers.</strong> Asking &quot;does it feel like singing?&quot; is research design in plain language.</li>
+    <li><strong>Aggregation is the product.</strong> One child&#x27;s wish is an anecdote. Thousands, scored and mapped, are a map of what the next generation wants from technology.</li>
+    </ul>
+    <h2>Risks and honest limits</h2>
+    <ul>
+    <li><strong>Imagination is not knowledge.</strong> Children can&#x27;t judge safety, cost or side effects. Adults act as translators, not editors.</li>
+    <li><strong>Media shapes ideas.</strong> Many wishes will echo cartoons and games. Scoring should reward ideas grounded in the child&#x27;s own life.</li>
+    <li><strong>Self-selection.</strong> Children with more resources will enter more. Recruit through schools and libraries.</li>
+    <li><strong>Character influence.</strong> A friendly character can steer answers. Use a fixed question bank and test for it.</li>
+    <li><strong>Don&#x27;t over-claim.</strong> The argument is that children give <em>different</em> input, not <em>better</em> input.</li>
+    </ul>
+    <h2>A pilot</h2>
+    <p>Run 30-50 children across both age bands with human raters. Measure fluency, flexibility, originality and reasoning. Compare character-led sessions against a plain adult-led interview to test whether the format improves what children say. Report what you find, including if it doesn&#x27;t.</p>
+    <h2>The thesis</h2>
+    <p><em>In a world where almost anything can be built, the hard question is what should be. Children will</em> <em>live with the answer, notice what adults overlook, and haven&#x27;t yet learned what is &quot;impossible.&quot;</em> <em>Asking them early treats the future as something to design with them, not for them.</em></p>
+    <p>Foretell Foundation is a non-profit body.</p>
   </article>
 
   <section class="page" id="p-board" hidden>
@@ -2039,18 +2251,15 @@ th.s2 {
     <div class="pcards">
       <a class="card initiative-card" href="#ian-carfagna">
         <h3>Ian Carfagna</h3>
-        <p>President</p>
-        <span class="initiative-card-link">View profile</span>
+        <p>President <span class="initiative-card-cue">Tap to read.</span></p>
       </a>
       <a class="card initiative-card" href="#michael-shane-lord">
         <h3>Michael Shane Lord</h3>
-        <p>Director of Innovation | Futurist</p>
-        <span class="initiative-card-link">View profile</span>
+        <p>Director of Innovation | Futurist <span class="initiative-card-cue">Tap to read.</span></p>
       </a>
       <a class="card initiative-card" href="#julia-maldonado">
         <h3>Julia Maldonado</h3>
-        <p>Chief Financial Officer</p>
-        <span class="initiative-card-link">View profile</span>
+        <p>Chief Financial Officer <span class="initiative-card-cue">Tap to read.</span></p>
       </a>
     </div>
   </section>
@@ -2282,6 +2491,9 @@ th.s2 {
   var articlePages = [
     ['initiatives', document.getElementById('impact-growth-clock')],
     ['cases', document.getElementById('superintelligence-physical-economy')],
+    ['cases', document.getElementById('future-of-information')],
+    ['cases', document.getElementById('next-citizen-scientist')],
+    ['cases', document.getElementById('child-futurist')],
     ['board', document.getElementById('ian-carfagna')],
     ['board', document.getElementById('michael-shane-lord')],
     ['board', document.getElementById('julia-maldonado')]
