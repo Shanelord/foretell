@@ -1548,9 +1548,6 @@ th.s2 {
     font-size: clamp(14px, 1.8cqw, 20px);
   }
 
-  #views .job-loss-readouts .milestone strong {
-    font-size: clamp(20px, 2.8cqw, 30px);
-  }
 }
 
 #views .milestone-strip .funding-readouts {
@@ -1575,6 +1572,7 @@ th.s2 {
   color: #fff;
 }
 
+#views .job-loss-readouts .milestone strong,
 #views .funding-readouts strong,
 #views .telemetry .value {
   font-size: var(--digit-primary-fit, var(--digit-primary));
@@ -1628,7 +1626,10 @@ th.s2 {
   gap: 2px 4px;
   padding: 4px 1px;
 }
-#views .job-loss-readouts .year { color: #fff; }
+#views .job-loss-readouts .milestone .year {
+  color: #fff;
+  font: 800 calc(var(--digit-primary-fit, var(--digit-primary)) * 0.8)/1 Inconsolata, monospace;
+}
 #views .milestone-strip .tab .model-status { margin-inline-start: 5px; }
 
 @media (max-width: 520px) {
