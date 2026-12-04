@@ -516,7 +516,7 @@ body::after {
   font-weight: 700;
   letter-spacing: 0.04em;
   color: var(--green);
-  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 540px) {
@@ -525,19 +525,8 @@ body::after {
   }
 }
 
-.status-last-row {
-  display: inline;
-}
-
-@media (min-width: 680px) {
-  .calc-banner .status-last-row {
-    display: inline;
-  }
-}
-
-.sys-strip .live {
-  flex: none;
-  margin-inline-start: auto;
+.calc-banner .live {
+  display: inline-flex;
   gap: 4px;
   font-family: 'Inconsolata', monospace;
   font-size: clamp(9px, 2.6vw, 12px);
@@ -1606,7 +1595,7 @@ th.s2 {
   box-shadow: inset 0 1px #ffffff12, 0 3px 8px #0005;
   font: 700 14px Inconsolata, monospace;
 }
-.parity-scale-head, .parity-clock-note {
+.parity-scale-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1638,27 +1627,6 @@ th.s2 {
 }
 .parity-axis { font-size: 12px; color: #bdccde; }
 .parity-axis > span:nth-child(2) { display: flex; justify-content: space-between; }
-#views .countdown {
-  grid-template-rows: 1fr auto auto;
-}
-#views .countdown .parity-clock-face {
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  gap: 3px;
-  padding-block: 7px;
-  border-radius: 0;
-}
-.parity-units, .parity-clock-note, .parity-clock-note .model-status {
-  color: var(--ink);
-  font: 700 12px Inconsolata, monospace;
-  text-shadow: none;
-}
-.parity-clock-note {
-  padding: 5px 7px;
-  background: var(--bg-lcd);
-  border-radius: 0 0 3px 3px;
-}
 #views .milestone-strip .job-loss-readouts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 #views .job-loss-readouts .milestone {
   flex-wrap: wrap;
@@ -1696,8 +1664,8 @@ th.s2 {
   white-space: nowrap;
 }
 
-.sys-strip .live { color: var(--cyan); }
-.sys-strip .live .dot { background: currentColor; box-shadow: 0 0 8px currentColor; }
+.calc-banner .live { color: var(--green); }
+.calc-banner .live .dot { background: currentColor; box-shadow: 0 0 8px currentColor; }
 </style>
 </head>
 <body>
@@ -1711,9 +1679,8 @@ th.s2 {
 
 <div class="chassis">
   <!-- 1. Top Telemetry Strip -->
-  <div class="sys-strip" role="region" aria-label="System telemetry status">
+  <div class="sys-strip" role="region" aria-label="Foretell Foundation">
     <span class="sys-title">FORETELL FOUNDATION // THINK TANK <span class="sys-nonprofit">// NON-PROFIT</span></span>
-    <span class="live"><i class="dot"></i>U.S. TELEMETRY LIVE</span>
   </div>
 
   <!-- 2. Main Amber Navigation Menu -->
@@ -1731,11 +1698,7 @@ th.s2 {
     <div class="calc-banner">
       <h2>U.S. IMPACT &amp; GROWTH CLOCK</h2>
       <p class="status-row">
-        <span class="status-description">// Tracking Superintelligence &amp; Robotics Throughout the
-          <span class="status-last-row">
-            <span>Transition to a Machine-Driven Economy</span>
-          </span>
-        </span>
+        <span class="status-description">// Tracking Superintelligence &amp; Robotics Throughout the Transition to a Machine Driven Economy. <span class="live"><i class="dot" aria-hidden="true"></i>U.S. TELEMETRY LIVE.</span></span>
       </p>
     </div>
 
@@ -1826,7 +1789,7 @@ th.s2 {
       data-meta-sector="LABOR DISPLACEMENT HORIZON"
       data-meta-rate-label="HORIZONS"
       data-info="Cumulative U.S. labor displacement modeled across the 15-year superintelligence and robotics transition curve—spanning cognitive white-collar automation in years 3–7 (2029–2033) and physical embodied robotics adoption in years 10–15 (2036–2041). Tapping any horizon badge displays the full trajectory from early software/administrative displacement through structural parity.">
-      <h2 class="tab" id="jobs-title">Projected Job Loss / Impact <span class="model-status">Modelled</span></h2>
+      <h2 class="tab" id="jobs-title">Projected Job Loss / Impact</h2>
       <div class="milestones job-loss-readouts">
         <div class="milestone"><span class="year">’29</span><strong>9.5M</strong></div>
         <div class="milestone"><span class="year">’33</span><strong>30.1M</strong></div>
@@ -1871,8 +1834,7 @@ th.s2 {
           data-rate="YEARS : MONTHS TO 50/50"
           data-info="Live countdown in years and months to projected 50.0% Human / 50.0% Machine GDP Split Equality (October 2038 baseline), shifting as compute, labor, and grid dependencies evolve.">
           <span class="label">Human / Machine GDP Split Equality</span>
-          <span class="value parity-clock-face"><span class="digits primary-digits" id="parity">—</span><span class="parity-units">Years : Months</span></span>
-          <span class="parity-clock-note"><span class="model-status">Modelled</span><span>Oct 2038 baseline</span></span>
+          <span class="value" aria-label="Countdown in years and months"><span class="digits primary-digits" id="parity">—</span></span>
         </button>
       </div>
 
