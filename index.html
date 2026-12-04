@@ -938,8 +938,14 @@ body::after {
   margin-top: 8px;
 }
 
+:is(#p-initiatives, #p-cases, #p-board) .initiative-card > p {
+  font-family: 'Foretell Industrial Sans', Arial, sans-serif;
+  font-weight: 500;
+}
+
 #views .info-drawer-body,
-#views details p {
+#views details p,
+:is(#p-initiatives, #p-cases, #p-board) .initiative-card > p {
   font-size: clamp(15px, 2.5vw, 17px);
   line-height: 1.42;
   color: var(--ink);
@@ -1666,8 +1672,8 @@ th.s2 {
   #views .milestone-strip .tab .model-status { font-size: 9px; }
 }
 
-#views .hero > .machine-share-drawer {
-  grid-column: 3 / 5;
+#views .gdp-panel > .machine-share-drawer {
+  grid-column: 1 / -1;
   min-width: 0;
 }
 #views .machine-share-drawer .parity-scale {
@@ -1676,8 +1682,8 @@ th.s2 {
 }
 #views .machine-share-drawer .parity-track { height: 12px; }
 #views .machine-share-drawer .parity-scale-row { margin-top: 8px; }
-@media (max-width: 680px) {
-  #views .hero > .machine-share-drawer { grid-column: 1 / -1; }
+@media (max-width: 979px) {
+  #views .gdp-panel > .machine-share-drawer { grid-row: 2; }
 }
 
 .sys-strip .sys-title {
@@ -3511,7 +3517,7 @@ th.s2 {
       item.setAttribute('aria-expanded', 'true');
       drawer.classList.add('machine-share-drawer');
       drawer.appendChild(document.getElementById('machine-share-chart').content.cloneNode(true));
-      container.appendChild(drawer);
+      item.closest('.gdp-panel').appendChild(drawer);
       syncMachineShareChart(currentMachineShare.textContent);
       return;
     }
