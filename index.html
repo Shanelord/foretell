@@ -1368,8 +1368,8 @@ th.s2 {
   font-weight: 700;
 }
 
-.initiative-card:hover,
-.initiative-card:focus-visible {
+a.initiative-card:hover,
+a.initiative-card:focus-visible {
   border-color: var(--amber);
   box-shadow: inset 0 0 0 1px var(--amber);
 }
@@ -1662,6 +1662,17 @@ th.s2 {
 
 .calc-banner .live { color: var(--green); }
 .calc-banner .live .dot { background: currentColor; box-shadow: 0 0 8px currentColor; }
+
+body.career-timeline-open .chassis { display: none; }
+#career-timeline-app {
+  position: fixed;
+  inset: 0;
+  z-index: 1001;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #081323;
+}
 </style>
 </head>
 <body>
@@ -1998,6 +2009,10 @@ th.s2 {
       <a class="card initiative-card" href="#guidance-counselor-portal">
         <h3>Foretell Guidance Counselor Portal</h3>
         <p>Help students choose education pathways for careers in a world shaped by superintelligence and robotics. Counselors track student plans in a private registry and receive alerts when shifts in hiring, skill requirements, or robotics could affect a student’s path. <span class="initiative-card-cue">Tap to read.</span></p>
+      </a>
+      <a class="card initiative-card" id="career-timeline-card" href="#career-timeline">
+        <h3>Career Timeline app</h3>
+        <p>At a glance, impact and growth timeline based on superintelligence and robots on 150 career paths</p>
       </a>
     </div>
   </section>
@@ -2654,6 +2669,1767 @@ R();
   </section>
 </div>
 
+<iframe id="career-timeline-app" title="Career Timeline app" hidden srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot; /&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no&quot; /&gt;
+  &lt;title&gt;Future Career Path Impact and Growth Timeline based on Superintelligence and Robots&lt;/title&gt;
+  &lt;style&gt;
+    /* =====================================================================
+       1. BASE VIEWPORT &amp; LANDSCAPE-LOCKED 16:9 DARK NAVY STAGE
+       ===================================================================== */
+    :root {
+      --bg-outer: #03070e;
+      --bg-card: #081322;
+      --bg-card-elevated: #0b192d;
+      --border-card: rgba(34, 211, 238, 0.22);
+      --border-selector: #15809d;
+      --accent-cyan: #22d3ee;
+      --text-primary: #f8fafc;
+      --text-muted: #94a3b8;
+      --stage-w: 1600;
+      --stage-h: 900;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      touch-action: none;
+      background-color: var(--bg-outer);
+      color: var(--text-primary);
+      font-family: &quot;Inter&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    select, option {
+      user-select: auto;
+      -webkit-user-select: auto;
+      touch-action: manipulation;
+    }
+
+    #viewport-root {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      touch-action: none;
+      background-color: var(--bg-outer);
+    }
+
+    .aspect-lock {
+      position: fixed;
+      overflow: hidden;
+      background-color: var(--bg-outer);
+    }
+
+    .stage-16x9 {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1600px;
+      height: 900px;
+      transform-origin: top left;
+      background: radial-gradient(circle at 50% 15%, #09172a 0%, #040912 72%, #02050a 100%);
+      overflow: hidden;
+    }
+
+    /* =====================================================================
+       2. DARK NAVY ROUNDED CARDS &amp; INTERACTIVE CONTROLS
+       ===================================================================== */
+    .navy-card {
+      background: linear-gradient(180deg, rgba(11, 25, 45, 0.94) 0%, rgba(6, 15, 28, 0.96) 100%);
+      border: 1.5px solid var(--border-card);
+      border-radius: 18px;
+      box-shadow: inset 0 1px 0 rgba(125, 211, 252, 0.08), 0 10px 28px rgba(0, 0, 0, 0.55);
+      color: var(--text-primary);
+    }
+
+    .navy-btn {
+      cursor: pointer;
+      transition: transform 0.09s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .navy-btn:hover {
+      border-color: rgba(34, 211, 238, 0.58);
+      background: linear-gradient(180deg, rgba(14, 33, 59, 0.98) 0%, rgba(8, 20, 36, 0.98) 100%);
+    }
+
+    .navy-btn:active {
+      transform: scale(0.985);
+    }
+
+    /* =====================================================================
+       3. TOP HEADER ROW (CAREER SELECTOR + TITLE BANNER + RIGHT CONTROLS)
+       ===================================================================== */
+    #top-header {
+      position: absolute;
+      left: 36px;
+      top: 28px;
+      width: 1528px;
+      height: 150px;
+      display: flex;
+      align-items: stretch;
+      gap: 18px;
+      z-index: 15;
+    }
+
+    #career-selector-btn {
+      width: 370px;
+      height: 150px;
+      padding: 8px 10px;
+      border: 2px solid var(--border-selector);
+      border-radius: 18px;
+      box-shadow: inset 0 0 18px rgba(34, 211, 238, 0.12), 0 8px 24px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .selector-eyebrow {
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: 0.055em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    #header-career-name {
+      width: 100%;
+      flex: none;
+      font-size: 44px;
+      font-weight: 700;
+      line-height: 1.03;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      display: block;
+      text-wrap: balance;
+      overflow-wrap: anywhere;
+      overflow: hidden;
+    }
+
+    .selector-change-cue {
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    #center-title-card {
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 150px;
+      padding: 10px 14px;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+    }
+
+    #main-banner-title {
+      margin: 0;
+      max-width: 960px;
+      font-size: 36px; text-wrap: balance;
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    #banner-subline {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    #header-controls-right {
+      width: 224px;
+      height: 150px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .right-control-btn {
+      width: 100%;
+      height: 69px;
+      padding: 0 18px;
+      border-radius: 16px;
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    #next-career-btn {
+      font-size: 27px;
+      font-weight: 600;
+    }
+
+    .auto-dot {
+      color: var(--accent-cyan);
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    /* =====================================================================
+       4. MIDDLE TIMELINE PANEL (DEC 2026 – NOV 2041 + &quot;tap and scroll&quot;)
+       ===================================================================== */
+    #timeline-panel {
+      position: absolute;
+      left: 36px;
+      top: 198px;
+      width: 1528px;
+      height: 364px;
+      border-radius: 18px;
+      padding: 14px 28px 14px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 12;
+      overflow: visible;
+    }
+
+    #tap-and-scroll-row {
+      position: relative;
+      width: 1472px;
+      height: 32px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    #tap-and-scroll-label {
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: 0.015em;
+      color: rgba(226, 232, 240, 0.96);
+      line-height: 1.2;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    #timeline-month-readout {
+      font-size: 23px;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      font-variant-numeric: tabular-nums;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    #scrub-date-pill {
+      position: absolute;
+      top: -18px;
+      transform: translateX(-50%);
+      background-color: #f8fafc;
+      color: #040912;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1;
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 26;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.65);
+    }
+
+    #timeline-track-wrap {
+      position: relative;
+      width: 1472px;
+      height: 276px;
+      margin: 0 auto;
+      flex-shrink: 0;
+    }
+
+    #timeline-bars {
+      position: relative;
+      width: 100%;
+      height: 244px;
+      display: flex;
+      align-items: stretch;
+      gap: 2px;
+      cursor: ew-resize;
+      touch-action: none;
+    }
+
+    .month-bar {
+      flex: 1 1 0;
+      min-width: 0;
+      height: 100%;
+      border-radius: 1.5px;
+    }
+
+    .month-bar.is-active {
+      height: calc(100% + 12px);
+      margin-top: -6px;
+      background-color: #fff !important;
+      z-index: 5;
+    }
+
+    #timeline-years-axis {
+      position: relative;
+      width: 100%;
+      height: 26px;
+      margin-top: 4px;
+      pointer-events: none;
+    }
+
+    .year-label {
+      position: absolute;
+      top: 4px;
+      transform: translateX(-50%);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    #timeline-closed-overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      background: rgba(5, 12, 23, 0.96);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      z-index: 25;
+    }
+
+    #timeline-closed-overlay.is-visible {
+      display: flex;
+    }
+
+    .closed-banner-text {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: 0.02em;
+    }
+
+    #reopen-timeline-btn {
+      height: 46px;
+      padding: 0 24px;
+      border-radius: 12px;
+      border: 1.5px solid var(--accent-cyan);
+      background-color: #0c223d;
+      color: var(--text-primary);
+      font-size: 26px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* =====================================================================
+       5. BOTTOM METRICS PANEL (3x2 GRID HORIZONTAL PROGRESS BARS)
+       ===================================================================== */
+    #metrics-panel {
+      position: absolute;
+      left: 36px;
+      top: 582px;
+      width: 1528px;
+      height: 290px;
+      border-radius: 18px;
+      padding: 19px 26px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 20px 36px;
+      z-index: 12;
+    }
+
+    .metric-cell {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .metric-top-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .metric-name {
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+    }
+
+    .metric-value {
+      font-size: 44px; letter-spacing: -0.035em;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .metric-track {
+      position: relative;
+      width: 100%;
+      height: 18px;
+      border-radius: 999px;
+      background-color: rgba(15, 29, 50, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      overflow: hidden;
+    }
+
+    .metric-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.08s linear, background-color 0.14s ease;
+    }
+
+    /* =====================================================================
+       6. INDUSTRY-FILTERED CAREER SELECTOR MODAL (150 CAREERS / 7 INDUSTRIES)
+       ===================================================================== */
+    #modal-backdrop {
+      display: none;
+      position: absolute;
+      inset: 0;
+      width: 1600px;
+      height: 900px;
+      background-color: rgba(2, 6, 12, 0.78);
+      z-index: 60;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #modal-backdrop.is-open {
+      display: flex;
+    }
+
+    #modal-dialog {
+      width: 1460px;
+      height: 816px;
+      border-radius: 20px;
+      padding: 24px 30px 28px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .modal-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #modal-title {
+      margin: 0;
+      font-size: 34px;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    #modal-career-count {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      padding: 5px 14px;
+      border-radius: 999px;
+      background-color: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #industry-filter-select {
+      height: 50px;
+      min-width: 420px;
+      padding: 0 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-selector);
+      background-color: #0b192d;
+      color: var(--text-primary);
+      font-size: 22px;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+      touch-action: manipulation;
+    }
+
+    #modal-close-btn {
+      height: 50px;
+      padding: 0 24px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-card);
+      background-color: #0f223d;
+      color: var(--text-primary);
+      font-size: 23px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    #modal-career-grid {
+      flex: 1 1 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: 66px;
+      gap: 12px 18px;
+      overflow-y: auto;
+      padding: 4px 6px 8px 4px;
+      touch-action: pan-y;
+    }
+
+    #modal-career-grid::-webkit-scrollbar {
+      width: 9px;
+    }
+
+    #modal-career-grid::-webkit-scrollbar-track {
+      background: rgba(15, 29, 50, 0.5);
+      border-radius: 999px;
+    }
+
+    #modal-career-grid::-webkit-scrollbar-thumb {
+      background: rgba(34, 211, 238, 0.45);
+      border-radius: 999px;
+    }
+
+    .career-select-btn {
+      width: 100%;
+      height: 66px;
+      padding: 0 20px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(34, 211, 238, 0.24);
+      background-color: #0a1729;
+      color: var(--text-primary);
+      font-size: 24px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      white-space: normal; line-height: 1.1; text-wrap: balance;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: transform 0.08s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .career-select-btn:hover {
+      border-color: var(--accent-cyan);
+      background-color: #102440;
+    }
+
+    .career-select-btn:active {
+      transform: scale(0.985);
+    }
+
+    .career-select-btn.is-selected {
+      border-color: var(--accent-cyan);
+      background-color: #132c4f;
+      color: var(--accent-cyan);
+    }
+  
+    #career-selector-btn:is(:hover, :focus-visible, [aria-expanded=&quot;true&quot;]) {
+      border-color: #67e8f9;
+      background: linear-gradient(180deg, #143252, #0a1d32);
+      box-shadow: inset 0 0 20px #22d3ee2e, 0 0 14px #22d3ee45;
+    }
+
+    #career-selector-btn:active {
+      border-color: #a5f3fc;
+      background: #193959;
+    }
+
+    #career-selector-btn .selector-eyebrow {
+      text-transform: none;
+      animation: select-career-blink 2.4s step-end infinite;
+    }
+
+    @keyframes select-career-blink {
+      0%, 100% { opacity: 1; }
+      60% { opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #career-selector-btn .selector-eyebrow { animation: none; }
+    }
+
+    .portrait-title { display: none; }
+
+    @media (max-width: 760px) and (orientation: portrait) {
+      html, body, #viewport-root, .aspect-lock, .stage-16x9 { touch-action: pan-y; }
+      .aspect-lock {
+        inset: 0 !important;
+        width: auto !important;
+        height: auto !important;
+        overflow: auto;
+      }
+      .stage-16x9 {
+        position: relative;
+        width: 100%;
+        height: auto;
+        min-height: 100%;
+        padding: 10px 10px 16px;
+        transform: none !important;
+        overflow: visible;
+        display: grid;
+        align-content: start;
+        gap: 10px;
+      }
+      #top-header, #timeline-panel, #metrics-panel {
+        position: relative;
+        inset: auto;
+        width: auto;
+        height: auto;
+      }
+      #top-header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(56px, auto) auto;
+        gap: 8px;
+      }
+      #header-controls-right { display: contents; }
+      #center-title-card {
+        grid-area: 1 / 1 / 2 / -1;
+        height: auto;
+        padding: 8px 10px;
+        align-items: flex-start;
+        border-radius: 12px;
+        text-align: left;
+      }
+      .wide-title, #banner-subline, #scrub-date-pill { display: none; }
+      .portrait-title { display: inline; }
+      #main-banner-title { font-size: 19px; }
+      #close-reopen-btn { grid-area: 2 / 3; }
+      #next-career-btn {
+        grid-area: 2 / 2;
+        width: 100%;
+        font-size: 14px;
+        flex-direction: column;
+        white-space: normal;
+        gap: 2px;
+      }
+      #next-career-btn .auto-dot { display: none; }
+      .right-control-btn { height: auto; min-height: 44px; font-size: 15px; padding: 0 12px; border-radius: 12px; }
+      #career-selector-btn {
+        grid-area: 2 / 1;
+        min-width: 0;
+        width: 100%;
+        height: auto;
+        min-height: 70px;
+        padding: 6px 10px;
+        border-radius: 12px;
+        gap: 3px;
+      }
+      .selector-eyebrow { font-size: 13px; white-space: normal; }
+      .selector-change-cue { display: none; }
+      #header-career-name { font-size: 24px; }
+      #timeline-panel { padding: 10px; gap: 10px; }
+      #tap-and-scroll-row {
+        width: 100%;
+        height: auto;
+        gap: 4px 10px;
+        flex-wrap: wrap;
+      }
+      #tap-and-scroll-label, #timeline-month-readout { font-size: 13px; }
+      #timeline-track-wrap { width: 100%; height: auto; }
+      #timeline-bars { height: 88px; gap: 0.35px; touch-action: pan-y; }
+      #timeline-years-axis { height: 17px; }
+      .year-label { font-size: 11px; }
+      .year-label:nth-child(even) { display: none; }
+      #metrics-panel {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: auto;
+        gap: 10px;
+        padding: 10px;
+      }
+      .metric-cell { gap: 5px; padding: 4px 0; }
+      .metric-top-line { flex-direction: column; align-items: start; gap: 2px; }
+      .metric-name { font-size: 13px; line-height: 1.2; min-height: 2.4em; }
+      .metric-value { font-size: 26px; }
+      .metric-track { height: 8px; }
+      #modal-backdrop { position: fixed; padding: 8px; }
+      #modal-dialog { width: 100%; height: 100%; max-height: 620px; padding: 12px; gap: 10px; }
+      .modal-header { flex-wrap: wrap; gap: 8px; }
+      .modal-actions { width: 100%; }
+      #modal-title { font-size: 19px; }
+      #modal-career-count { font-size: 12px; padding: 4px 8px; }
+      #industry-filter-select { min-width: 0; width: 100%; font-size: 14px; padding: 0 8px; }
+      #modal-close-btn { padding: 0 10px; font-size: 14px; }
+      #modal-career-grid { min-height: 0; grid-template-columns: 1fr; grid-auto-rows: minmax(44px, auto); gap: 6px; }
+      .career-select-btn { height: auto; min-height: 44px; padding: 7px 10px; font-size: 16px; }
+    }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div id=&quot;viewport-root&quot;&gt;
+    &lt;div id=&quot;aspect-lock&quot; class=&quot;aspect-lock&quot;&gt;
+      &lt;div id=&quot;stage-16x9&quot; class=&quot;stage-16x9&quot;&gt;
+
+        &lt;!-- TOP ROW: CAREER SELECTOR + CENTER TITLE BANNER + RIGHT CONTROLS --&gt;
+        &lt;header id=&quot;top-header&quot;&gt;
+          &lt;button
+            type=&quot;button&quot;
+            id=&quot;career-selector-btn&quot; aria-expanded=&quot;false&quot;
+            class=&quot;navy-card navy-btn&quot;
+            aria-haspopup=&quot;dialog&quot;
+            aria-controls=&quot;modal-backdrop&quot;
+          &gt;
+            &lt;span class=&quot;selector-eyebrow&quot;&gt;Select New Career&lt;/span&gt;
+            &lt;span id=&quot;header-career-name&quot;&gt;Nursing &amp;amp; Care&lt;/span&gt;
+            &lt;span class=&quot;selector-change-cue&quot;&gt;Change career →&lt;/span&gt;
+          &lt;/button&gt;
+
+          &lt;div id=&quot;center-title-card&quot; class=&quot;navy-card&quot;&gt;
+            &lt;h1 id=&quot;main-banner-title&quot;&gt;&lt;span class=&quot;wide-title&quot;&gt;Future Career Path Impact and Growth Timeline based on Superintelligence and Robots&lt;/span&gt;&lt;span class=&quot;portrait-title&quot;&gt;Career Impact Timeline (AI / Superintelligence / Robotics)&lt;/span&gt;&lt;/h1&gt;
+            &lt;p id=&quot;banner-subline&quot;&gt;180-Month Trajectory (Dec 2026 – Nov 2041) · 150 Careers Across 7 Industries&lt;/p&gt;
+          &lt;/div&gt;
+
+          &lt;div id=&quot;header-controls-right&quot;&gt;
+            &lt;button type=&quot;button&quot; id=&quot;close-reopen-btn&quot; class=&quot;navy-card navy-btn right-control-btn&quot;&gt;
+              Close
+            &lt;/button&gt;
+            &lt;button
+              type=&quot;button&quot;
+              id=&quot;next-career-btn&quot;
+              class=&quot;navy-card navy-btn right-control-btn&quot;
+              aria-label=&quot;Next Career&quot;
+              title=&quot;Next Career&quot;
+            &gt;
+              &lt;span class=&quot;auto-dot&quot;&gt;•&lt;/span&gt;
+              &lt;span&gt;Next Career&lt;/span&gt;
+            &lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/header&gt;
+
+        &lt;!-- MIDDLE TIMELINE PANEL: &quot;tap and scroll&quot; + 180 MONTHLY BARS --&gt;
+        &lt;section id=&quot;timeline-panel&quot; class=&quot;navy-card&quot; aria-label=&quot;180-Month Timeline&quot;&gt;
+          &lt;div id=&quot;scrub-date-pill&quot;&gt;Dec 2026&lt;/div&gt;
+
+          &lt;div id=&quot;tap-and-scroll-row&quot;&gt;
+            &lt;span id=&quot;tap-and-scroll-label&quot;&gt;tap and scroll&lt;/span&gt;
+            &lt;span id=&quot;timeline-month-readout&quot;&gt;Dec 2026 · Month 1 / 180&lt;/span&gt;
+          &lt;/div&gt;
+
+          &lt;div id=&quot;timeline-track-wrap&quot;&gt;
+            &lt;div
+              id=&quot;timeline-bars&quot;
+              role=&quot;slider&quot;
+              aria-label=&quot;180-Month Career Disruption Timeline&quot;
+              aria-valuemin=&quot;0&quot;
+              aria-valuemax=&quot;179&quot;
+              aria-valuenow=&quot;0&quot;
+              tabindex=&quot;0&quot;
+            &gt;&lt;/div&gt;
+            &lt;div id=&quot;timeline-years-axis&quot;&gt;&lt;/div&gt;
+          &lt;/div&gt;
+
+          &lt;div id=&quot;timeline-closed-overlay&quot;&gt;
+            &lt;div class=&quot;closed-banner-text&quot;&gt;Timeline Closed&lt;/div&gt;
+            &lt;button type=&quot;button&quot; id=&quot;reopen-timeline-btn&quot;&gt;Reopen&lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/section&gt;
+
+        &lt;!-- BOTTOM METRICS PANEL: 3x2 HORIZONTAL PROGRESS BARS --&gt;
+        &lt;section id=&quot;metrics-panel&quot; class=&quot;navy-card&quot; aria-label=&quot;Career Disruption and Growth Metrics&quot;&gt;
+          &lt;div class=&quot;metric-cell&quot;&gt;
+            &lt;div class=&quot;metric-top-line&quot;&gt;
+              &lt;span class=&quot;metric-name&quot;&gt;Superintelligence impact&lt;/span&gt;
+              &lt;span id=&quot;val-si&quot; class=&quot;metric-value&quot;&gt;7%&lt;/span&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;metric-track&quot;&gt;
+              &lt;div id=&quot;fill-si&quot; class=&quot;metric-fill&quot;&gt;&lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+
+          &lt;div class=&quot;metric-cell&quot;&gt;
+            &lt;div class=&quot;metric-top-line&quot;&gt;
+              &lt;span class=&quot;metric-name&quot;&gt;Job growth&lt;/span&gt;
+              &lt;span id=&quot;val-growth&quot; class=&quot;metric-value&quot;&gt;77%&lt;/span&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;metric-track&quot;&gt;
+              &lt;div id=&quot;fill-growth&quot; class=&quot;metric-fill&quot;&gt;&lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+
+          &lt;div class=&quot;metric-cell&quot;&gt;
+            &lt;div class=&quot;metric-top-line&quot;&gt;
+              &lt;span class=&quot;metric-name&quot;&gt;Human skill value&lt;/span&gt;
+              &lt;span id=&quot;val-human&quot; class=&quot;metric-value&quot;&gt;71%&lt;/span&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;metric-track&quot;&gt;
+              &lt;div id=&quot;fill-human&quot; class=&quot;metric-fill&quot;&gt;&lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+
+          &lt;div class=&quot;metric-cell&quot;&gt;
+            &lt;div class=&quot;metric-top-line&quot;&gt;
+              &lt;span class=&quot;metric-name&quot;&gt;Robotics impact&lt;/span&gt;
+              &lt;span id=&quot;val-robotics&quot; class=&quot;metric-value&quot;&gt;13%&lt;/span&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;metric-track&quot;&gt;
+              &lt;div id=&quot;fill-robotics&quot; class=&quot;metric-fill&quot;&gt;&lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+
+          &lt;div class=&quot;metric-cell&quot;&gt;
+            &lt;div class=&quot;metric-top-line&quot;&gt;
+              &lt;span class=&quot;metric-name&quot;&gt;Routine tasks automated&lt;/span&gt;
+              &lt;span id=&quot;val-routine&quot; class=&quot;metric-value&quot;&gt;12%&lt;/span&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;metric-track&quot;&gt;
+              &lt;div id=&quot;fill-routine&quot; class=&quot;metric-fill&quot;&gt;&lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+
+          &lt;div class=&quot;metric-cell&quot;&gt;
+            &lt;div class=&quot;metric-top-line&quot;&gt;
+              &lt;span class=&quot;metric-name&quot;&gt;New skills needed&lt;/span&gt;
+              &lt;span id=&quot;val-skills&quot; class=&quot;metric-value&quot;&gt;39%&lt;/span&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;metric-track&quot;&gt;
+              &lt;div id=&quot;fill-skills&quot; class=&quot;metric-fill&quot;&gt;&lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/section&gt;
+
+        &lt;!-- INDUSTRY-FILTERED CAREER SELECTOR MODAL (150 CAREERS / 7 INDUSTRIES) --&gt;
+        &lt;div
+          id=&quot;modal-backdrop&quot;
+          role=&quot;dialog&quot;
+          aria-modal=&quot;true&quot;
+          aria-labelledby=&quot;modal-title&quot;
+        &gt;
+          &lt;div id=&quot;modal-dialog&quot; class=&quot;navy-card&quot;&gt;
+            &lt;div class=&quot;modal-header&quot;&gt;
+              &lt;div class=&quot;modal-title-group&quot;&gt;
+                &lt;h2 id=&quot;modal-title&quot;&gt;Select Career&lt;/h2&gt;
+                &lt;span id=&quot;modal-career-count&quot;&gt;150 Careers&lt;/span&gt;
+              &lt;/div&gt;
+
+              &lt;div class=&quot;modal-actions&quot;&gt;
+                &lt;select id=&quot;industry-filter-select&quot; aria-label=&quot;Filter Careers by Industry&quot;&gt;&lt;/select&gt;
+                &lt;button type=&quot;button&quot; id=&quot;modal-close-btn&quot; class=&quot;navy-btn&quot;&gt;Close&lt;/button&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;div id=&quot;modal-career-grid&quot; role=&quot;list&quot; aria-label=&quot;Career List&quot;&gt;&lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;script&gt;
+    (function () {
+      &quot;use strict&quot;;
+
+      /* =====================================================================
+         1. STAGE CONSTANTS &amp; 150 CAREERS ACROSS 7 INDUSTRIES
+         ===================================================================== */
+      const STAGE_W = 1600;
+      const STAGE_H = 900;
+      const STAGE_RATIO = STAGE_W / STAGE_H;
+      const MONTH_COUNT = 180; // 0 = Dec 2026 .. 179 = Nov 2041
+      const START_YEAR = 2026;
+      const START_MONTH = 11; // December (0-indexed)
+      const MONTH_NAMES = [&quot;Jan&quot;, &quot;Feb&quot;, &quot;Mar&quot;, &quot;Apr&quot;, &quot;May&quot;, &quot;Jun&quot;, &quot;Jul&quot;, &quot;Aug&quot;, &quot;Sep&quot;, &quot;Oct&quot;, &quot;Nov&quot;, &quot;Dec&quot;];
+
+      // Stage-coordinate layout constants for #timeline-panel (left: 36px, width: 1528px)
+      // and #timeline-bars (28px side padding inside panel -&gt; 1472px wide track).
+      const PANEL_LEFT_PADDING = 28;
+      const TRACK_WIDTH_STAGE = 1472;
+      const BAR_GAP_STAGE = 2;
+      const BAR_WIDTH_STAGE = (TRACK_WIDTH_STAGE - BAR_GAP_STAGE * (MONTH_COUNT - 1)) / MONTH_COUNT;
+
+      const INDUSTRIES = [
+        &quot;Healthcare &amp; Life Sciences&quot;,
+        &quot;Operations, Logistics &amp; Trades&quot;,
+        &quot;Technology &amp; Engineering&quot;,
+        &quot;Finance, Legal &amp; Business&quot;,
+        &quot;Creative, Media &amp; Design&quot;,
+        &quot;Science, Energy &amp; Environment&quot;,
+        &quot;Education, Public Service &amp; Advisory&quot;
+      ];
+
+      // [careerName, industry, siWeight, routineWeight, roboticsWeight, humanFloor, earlyAccel, baseGrowth]
+      const CAREERS = [
+        // --- Healthcare &amp; Life Sciences (22) ---
+        [&quot;Nursing &amp; Care&quot;, &quot;Healthcare &amp; Life Sciences&quot;, 0.56, 0.58, 0.54, 0.54, 0.14, 0.77],
+        [&quot;Registered Nurse&quot;, &quot;Healthcare &amp; Life Sciences&quot;, 0.62, 0.66, 0.60, 0.48, 0.18, 0.76],
+        [&quot;Physical &amp; Rehabilitation Therapist&quot;, &quot;Healthcare &amp; Life Sciences&quot;, 0.58, 0.62, 0.64, 0.52, 0.16, 0.78],
+        [&quot;Clinical Laboratory Technologist&quot;, &quot;Healthcare &amp; Life Sciences&quot;, 0.85, 0.89, 0.66, 0.24, 0.38, 0.72],
+        [&quot;Medical Coding &amp; Health Records Specialist&quot;, &quot;Healthcare &amp; Life Sciences&quot;, 0.95, 0.98, 0.22, 0.14, 0.86, 0.68],
+        [&quot;Clinic &amp; Patient Intake Scheduler&quot;, &quot;Healthcare &amp; Life Sciences&quot;, 0.94, 0.97, 0.24, 0.16, 0.95, 0.66],
+        [&quot;Radiologic &amp; MRI Technologist&quot;, &quot;Healthcare &amp; Life Sciences&quot;, 0.82, 0.84, 0.60, 0.28, 0.33, 0.74],
+        [&quot;Clinical Pharmacist&quot;, &quot;Healthcare &amp; Life Sciences&quot;, 0.80, 0.83, 0.56, 0.30, 0.31, 0.73],
+        [&quot;Occupational Therapist&quot;, &quot;Healthcare &amp; Life Sciences&quot;, 0.59, 0.64, 0.60, 0.51, 0.17, 0.77],
+        [&quot;Mental Health &amp; Behavioral Counselor&quot;, &quot;Healthcare &amp; Life Sciences&quot;, 0.61, 0.56, 0.18, 0.54, 0.16, 0.79],
+        [&quot;Home Health &amp; Elder Care Aide&quot;, &quot;Healthcare &amp; Life Sciences&quot;, 0.62, 0.74, 0.78, 0.43, 0.24, 0.78],
+        [&quot;Surgical &amp; Operating Room Technologist&quot;, &quot;Healthcare &amp; Life Sciences&quot;, 0.68, 0.75, 0.76, 0.38, 0.24, 0.75],
+        [&quot;Dental Hygienist&quot;, &quot;Healthcare &amp; Life Sciences&quot;, 0.66, 0.72, 0.70, 0.41, 0.22, 0.75],
+        [&quot;Paramedic &amp; Emergency Medical Tech&quot;, &quot;Healthcare &amp; Life Sciences&quot;, 0.64, 0.68, 0.52, 0.47, 0.19, 0.76],
+        [&quot;Genomics &amp; Biotech Research Scientist&quot;, &quot;Healthcare &amp; Life Sciences&quot;, 0.78, 0.75, 0.42, 0.35, 0.26, 0.76],
+        [&quot;Clinical Trial Coordinator&quot;, &quot;Healthcare &amp; Life Sciences&quot;, 0.76, 0.77, 0.28, 0.36, 0.25, 0.74],
+        [&quot;Respiratory Therapist&quot;, &quot;Healthcare &amp; Life Sciences&quot;, 0.66, 0.71, 0.60, 0.42, 0.20, 0.75],
+        [&quot;Speech-Language Pathologist&quot;, &quot;Healthcare &amp; Life Sciences&quot;, 0.60, 0.62, 0.34, 0.50, 0.17, 0.77],
+        [&quot;Diagnostic Medical Sonographer&quot;, &quot;Healthcare &amp; Life Sciences&quot;, 0.80, 0.82, 0.60, 0.30, 0.30, 0.74],
+        [&quot;Phlebotomy &amp; Specimen Specialist&quot;, &quot;Healthcare &amp; Life Sciences&quot;, 0.78, 0.88, 0.82, 0.26, 0.38, 0.70],
+        [&quot;Biomedical Lab Scientist&quot;, &quot;Healthcare &amp; Life Sciences&quot;, 0.75, 0.76, 0.50, 0.36, 0.24, 0.75],
+        [&quot;Sterile Processing Technician&quot;, &quot;Healthcare &amp; Life Sciences&quot;, 0.80, 0.91, 0.85, 0.23, 0.42, 0.69],
+
+        // --- Operations, Logistics &amp; Trades (22) ---
+        [&quot;Booking &amp; Reservation Clerk&quot;, &quot;Operations, Logistics &amp; Trades&quot;, 0.95, 0.99, 0.24, 0.13, 1.0, 0.64],
+        [&quot;Travel &amp; Flight Booking Agent&quot;, &quot;Operations, Logistics &amp; Trades&quot;, 0.94, 0.98, 0.18, 0.14, 1.0, 0.64],
+        [&quot;Hotel &amp; Lodging Reservations Coordinator&quot;, &quot;Operations, Logistics &amp; Trades&quot;, 0.93, 0.97, 0.26, 0.15, 0.98, 0.65],
+        [&quot;Appointment &amp; Dispatch Scheduler&quot;, &quot;Operations, Logistics &amp; Trades&quot;, 0.94, 0.98, 0.28, 0.15, 0.98, 0.65],
+        [&quot;Data Entry &amp; Records Clerk&quot;, &quot;Operations, Logistics &amp; Trades&quot;, 0.97, 0.99, 0.22, 0.12, 1.0, 0.62],
+        [&quot;Order Processing &amp; Billing Clerk&quot;, &quot;Operations, Logistics &amp; Trades&quot;, 0.94, 0.98, 0.18, 0.14, 0.96, 0.64],
+        [&quot;Ticketing &amp; Box Office Coordinator&quot;, &quot;Operations, Logistics &amp; Trades&quot;, 0.94, 0.98, 0.28, 0.14, 0.98, 0.65],
+        [&quot;Freight &amp; Cargo Booking Clerk&quot;, &quot;Operations, Logistics &amp; Trades&quot;, 0.92, 0.96, 0.30, 0.16, 0.95, 0.66],
+        [&quot;Warehouse &amp; Fulfillment Associate&quot;, &quot;Operations, Logistics &amp; Trades&quot;, 0.84, 0.95, 0.93, 0.18, 0.62, 0.68],
+        [&quot;Long-Haul &amp; Regional Freight Driver&quot;, &quot;Operations, Logistics &amp; Trades&quot;, 0.83, 0.91, 0.89, 0.20, 0.54, 0.69],
+        [&quot;Forklift &amp; Material Handling Operator&quot;, &quot;Operations, Logistics &amp; Trades&quot;, 0.82, 0.93, 0.91, 0.20, 0.56, 0.68],
+        [&quot;CNC Machinist &amp; Toolmaker&quot;, &quot;Operations, Logistics &amp; Trades&quot;, 0.84, 0.90, 0.89, 0.21, 0.50, 0.71],
+        [&quot;Industrial Welder &amp; Fabricator&quot;, &quot;Operations, Logistics &amp; Trades&quot;, 0.78, 0.86, 0.87, 0.25, 0.44, 0.72],
+        [&quot;Master Electrician&quot;, &quot;Operations, Logistics &amp; Trades&quot;, 0.65, 0.69, 0.60, 0.45, 0.25, 0.78],
+        [&quot;Plumber &amp; Pipefitter&quot;, &quot;Operations, Logistics &amp; Trades&quot;, 0.63, 0.68, 0.66, 0.46, 0.23, 0.78],
+        [&quot;HVAC &amp; Refrigeration Technician&quot;, &quot;Operations, Logistics &amp; Trades&quot;, 0.67, 0.71, 0.64, 0.43, 0.27, 0.77],
+        [&quot;Last-Mile Delivery &amp; Courier Driver&quot;, &quot;Operations, Logistics &amp; Trades&quot;, 0.82, 0.90, 0.87, 0.21, 0.52, 0.70],
+        [&quot;Heavy Equipment &amp; Crane Operator&quot;, &quot;Operations, Logistics &amp; Trades&quot;, 0.79, 0.86, 0.85, 0.25, 0.45, 0.71],
+        [&quot;Automotive &amp; EV Service Technician&quot;, &quot;Operations, Logistics &amp; Trades&quot;, 0.77, 0.80, 0.58, 0.33, 0.35, 0.74],
+        [&quot;Quality &amp; Metrology Inspector&quot;, &quot;Operations, Logistics &amp; Trades&quot;, 0.88, 0.92, 0.80, 0.20, 0.50, 0.70],
+        [&quot;Packaging &amp; Assembly Line Operator&quot;, &quot;Operations, Logistics &amp; Trades&quot;, 0.85, 0.96, 0.94, 0.17, 0.60, 0.67],
+        [&quot;Cold-Chain &amp; Port Logistics Specialist&quot;, &quot;Operations, Logistics &amp; Trades&quot;, 0.83, 0.89, 0.78, 0.23, 0.46, 0.72],
+
+        // --- Technology &amp; Engineering (22) ---
+        [&quot;Software &amp; Full-Stack Engineer&quot;, &quot;Technology &amp; Engineering&quot;, 0.89, 0.85, 0.16, 0.24, 0.38, 0.77],
+        [&quot;Machine Learning &amp; AI Architect&quot;, &quot;Technology &amp; Engineering&quot;, 0.81, 0.74, 0.18, 0.38, 0.26, 0.82],
+        [&quot;Data Scientist &amp; Analytics Specialist&quot;, &quot;Technology &amp; Engineering&quot;, 0.91, 0.90, 0.16, 0.22, 0.40, 0.76],
+        [&quot;Cloud &amp; Infrastructure Engineer&quot;, &quot;Technology &amp; Engineering&quot;, 0.84, 0.81, 0.18, 0.30, 0.32, 0.78],
+        [&quot;Cybersecurity &amp; Threat Analyst&quot;, &quot;Technology &amp; Engineering&quot;, 0.81, 0.78, 0.16, 0.35, 0.28, 0.80],
+        [&quot;QA &amp; Test Automation Engineer&quot;, &quot;Technology &amp; Engineering&quot;, 0.93, 0.95, 0.20, 0.19, 0.52, 0.72],
+        [&quot;DevOps &amp; Site Reliability Engineer&quot;, &quot;Technology &amp; Engineering&quot;, 0.85, 0.82, 0.18, 0.29, 0.34, 0.78],
+        [&quot;Database &amp; Data Pipeline Engineer&quot;, &quot;Technology &amp; Engineering&quot;, 0.90, 0.89, 0.16, 0.23, 0.39, 0.75],
+        [&quot;Mobile Application Developer&quot;, &quot;Technology &amp; Engineering&quot;, 0.88, 0.86, 0.16, 0.25, 0.37, 0.75],
+        [&quot;Robotics Systems Engineer&quot;, &quot;Technology &amp; Engineering&quot;, 0.79, 0.75, 0.36, 0.37, 0.26, 0.81],
+        [&quot;Mechatronics &amp; Automation Engineer&quot;, &quot;Technology &amp; Engineering&quot;, 0.80, 0.76, 0.40, 0.36, 0.27, 0.80],
+        [&quot;Mechanical Design Engineer&quot;, &quot;Technology &amp; Engineering&quot;, 0.78, 0.77, 0.36, 0.34, 0.26, 0.77],
+        [&quot;Electrical &amp; Power Systems Engineer&quot;, &quot;Technology &amp; Engineering&quot;, 0.74, 0.73, 0.38, 0.38, 0.23, 0.79],
+        [&quot;Civil &amp; Structural Engineer&quot;, &quot;Technology &amp; Engineering&quot;, 0.73, 0.72, 0.40, 0.39, 0.22, 0.78],
+        [&quot;Control Systems &amp; PLC Engineer&quot;, &quot;Technology &amp; Engineering&quot;, 0.82, 0.80, 0.38, 0.32, 0.30, 0.77],
+        [&quot;Aerospace &amp; Propulsion Engineer&quot;, &quot;Technology &amp; Engineering&quot;, 0.76, 0.74, 0.36, 0.37, 0.24, 0.78],
+        [&quot;Embedded Firmware Engineer&quot;, &quot;Technology &amp; Engineering&quot;, 0.81, 0.78, 0.28, 0.34, 0.28, 0.77],
+        [&quot;Manufacturing &amp; Industrial Engineer&quot;, &quot;Technology &amp; Engineering&quot;, 0.83, 0.83, 0.54, 0.29, 0.32, 0.76],
+        [&quot;IT Helpdesk &amp; Support Specialist&quot;, &quot;Technology &amp; Engineering&quot;, 0.92, 0.95, 0.30, 0.18, 0.64, 0.68],
+        [&quot;Semiconductor &amp; Chip Design Engineer&quot;, &quot;Technology &amp; Engineering&quot;, 0.79, 0.75, 0.34, 0.37, 0.26, 0.81],
+        [&quot;Computer Vision &amp; Perception Engineer&quot;, &quot;Technology &amp; Engineering&quot;, 0.81, 0.75, 0.24, 0.37, 0.27, 0.81],
+        [&quot;Digital Twin &amp; Simulation Engineer&quot;, &quot;Technology &amp; Engineering&quot;, 0.85, 0.81, 0.28, 0.31, 0.32, 0.79],
+
+        // --- Finance, Legal &amp; Business (21) ---
+        [&quot;Financial &amp; Investment Analyst&quot;, &quot;Finance, Legal &amp; Business&quot;, 0.91, 0.89, 0.16, 0.21, 0.44, 0.74],
+        [&quot;Tax &amp; Corporate Accountant&quot;, &quot;Finance, Legal &amp; Business&quot;, 0.90, 0.92, 0.18, 0.21, 0.48, 0.72],
+        [&quot;Bookkeeper &amp; Accounting Clerk&quot;, &quot;Finance, Legal &amp; Business&quot;, 0.96, 0.99, 0.20, 0.12, 0.88, 0.64],
+        [&quot;Payroll &amp; Billing Specialist&quot;, &quot;Finance, Legal &amp; Business&quot;, 0.95, 0.98, 0.18, 0.13, 0.90, 0.65],
+        [&quot;Paralegal &amp; Legal Research Analyst&quot;, &quot;Finance, Legal &amp; Business&quot;, 0.93, 0.94, 0.16, 0.17, 0.62, 0.70],
+        [&quot;Compliance &amp; Risk Analyst&quot;, &quot;Finance, Legal &amp; Business&quot;, 0.86, 0.85, 0.16, 0.26, 0.38, 0.75],
+        [&quot;Actuary &amp; Quantitative Risk Analyst&quot;, &quot;Finance, Legal &amp; Business&quot;, 0.89, 0.90, 0.16, 0.22, 0.42, 0.74],
+        [&quot;Loan &amp; Credit Underwriter&quot;, &quot;Finance, Legal &amp; Business&quot;, 0.88, 0.89, 0.18, 0.23, 0.44, 0.72],
+        [&quot;Internal &amp; Forensic Auditor&quot;, &quot;Finance, Legal &amp; Business&quot;, 0.87, 0.86, 0.16, 0.25, 0.39, 0.74],
+        [&quot;Wealth &amp; Financial Planner&quot;, &quot;Finance, Legal &amp; Business&quot;, 0.77, 0.74, 0.16, 0.36, 0.26, 0.77],
+        [&quot;Corporate Contract Specialist&quot;, &quot;Finance, Legal &amp; Business&quot;, 0.82, 0.80, 0.16, 0.31, 0.33, 0.75],
+        [&quot;Treasury &amp; Cash Management Analyst&quot;, &quot;Finance, Legal &amp; Business&quot;, 0.89, 0.89, 0.16, 0.22, 0.42, 0.73],
+        [&quot;Collections &amp; Claims Clerk&quot;, &quot;Finance, Legal &amp; Business&quot;, 0.94, 0.97, 0.18, 0.15, 0.84, 0.66],
+        [&quot;Real Estate Appraiser &amp; Analyst&quot;, &quot;Finance, Legal &amp; Business&quot;, 0.86, 0.87, 0.22, 0.25, 0.38, 0.73],
+        [&quot;Management &amp; Operations Consultant&quot;, &quot;Finance, Legal &amp; Business&quot;, 0.79, 0.75, 0.16, 0.35, 0.28, 0.77],
+        [&quot;FP&amp;A &amp; Budget Analyst&quot;, &quot;Finance, Legal &amp; Business&quot;, 0.85, 0.83, 0.16, 0.27, 0.36, 0.75],
+        [&quot;Escrow &amp; Title Coordinator&quot;, &quot;Finance, Legal &amp; Business&quot;, 0.90, 0.92, 0.20, 0.20, 0.50, 0.71],
+        [&quot;Securities &amp; Trade Settlement Clerk&quot;, &quot;Finance, Legal &amp; Business&quot;, 0.93, 0.95, 0.16, 0.17, 0.68, 0.69],
+        [&quot;Procurement &amp; Sourcing Specialist&quot;, &quot;Finance, Legal &amp; Business&quot;, 0.85, 0.85, 0.22, 0.26, 0.37, 0.74],
+        [&quot;Market Research &amp; Consumer Analyst&quot;, &quot;Finance, Legal &amp; Business&quot;, 0.88, 0.86, 0.16, 0.24, 0.40, 0.74],
+        [&quot;HR &amp; Benefits Administration Specialist&quot;, &quot;Finance, Legal &amp; Business&quot;, 0.84, 0.85, 0.20, 0.28, 0.38, 0.74],
+
+        // --- Creative, Media &amp; Design (21) ---
+        [&quot;Graphic &amp; Brand Designer&quot;, &quot;Creative, Media &amp; Design&quot;, 0.89, 0.86, 0.16, 0.23, 0.40, 0.73],
+        [&quot;Video Editor &amp; Motion Graphics Artist&quot;, &quot;Creative, Media &amp; Design&quot;, 0.90, 0.88, 0.16, 0.22, 0.42, 0.72],
+        [&quot;Copywriter &amp; Marketing Content Writer&quot;, &quot;Creative, Media &amp; Design&quot;, 0.93, 0.92, 0.16, 0.18, 0.54, 0.69],
+        [&quot;3D Environment &amp; CGI Artist&quot;, &quot;Creative, Media &amp; Design&quot;, 0.86, 0.83, 0.18, 0.26, 0.36, 0.74],
+        [&quot;Audio &amp; Sound Designer&quot;, &quot;Creative, Media &amp; Design&quot;, 0.82, 0.80, 0.20, 0.30, 0.32, 0.75],
+        [&quot;UX &amp; Product Designer&quot;, &quot;Creative, Media &amp; Design&quot;, 0.79, 0.75, 0.16, 0.34, 0.28, 0.77],
+        [&quot;Creative &amp; Art Director&quot;, &quot;Creative, Media &amp; Design&quot;, 0.72, 0.65, 0.16, 0.42, 0.21, 0.78],
+        [&quot;Commercial Photographer&quot;, &quot;Creative, Media &amp; Design&quot;, 0.83, 0.81, 0.38, 0.28, 0.34, 0.73],
+        [&quot;Editorial &amp; Investigative Journalist&quot;, &quot;Creative, Media &amp; Design&quot;, 0.79, 0.75, 0.16, 0.34, 0.28, 0.75],
+        [&quot;2D &amp; 3D Character Animator&quot;, &quot;Creative, Media &amp; Design&quot;, 0.88, 0.85, 0.18, 0.24, 0.39, 0.73],
+        [&quot;Industrial &amp; Product Designer&quot;, &quot;Creative, Media &amp; Design&quot;, 0.76, 0.72, 0.30, 0.36, 0.26, 0.77],
+        [&quot;Broadcast &amp; Live Event Producer&quot;, &quot;Creative, Media &amp; Design&quot;, 0.74, 0.71, 0.32, 0.37, 0.25, 0.76],
+        [&quot;Technical Writer&quot;, &quot;Creative, Media &amp; Design&quot;, 0.91, 0.91, 0.16, 0.20, 0.48, 0.72],
+        [&quot;Translator &amp; Localization Specialist&quot;, &quot;Creative, Media &amp; Design&quot;, 0.94, 0.95, 0.16, 0.16, 0.64, 0.68],
+        [&quot;Instructional &amp; eLearning Designer&quot;, &quot;Creative, Media &amp; Design&quot;, 0.81, 0.79, 0.16, 0.31, 0.32, 0.76],
+        [&quot;Fashion &amp; Apparel Pattern Maker&quot;, &quot;Creative, Media &amp; Design&quot;, 0.78, 0.79, 0.56, 0.32, 0.30, 0.74],
+        [&quot;Interior &amp; Spatial Designer&quot;, &quot;Creative, Media &amp; Design&quot;, 0.75, 0.71, 0.30, 0.36, 0.26, 0.76],
+        [&quot;Podcast &amp; Audio Producer&quot;, &quot;Creative, Media &amp; Design&quot;, 0.77, 0.73, 0.16, 0.35, 0.27, 0.75],
+        [&quot;VFX &amp; Compositing Artist&quot;, &quot;Creative, Media &amp; Design&quot;, 0.87, 0.85, 0.16, 0.25, 0.38, 0.73],
+        [&quot;Exhibition &amp; Set Designer&quot;, &quot;Creative, Media &amp; Design&quot;, 0.73, 0.70, 0.36, 0.38, 0.24, 0.76],
+        [&quot;Advertising &amp; Media Planner&quot;, &quot;Creative, Media &amp; Design&quot;, 0.86, 0.84, 0.16, 0.26, 0.38, 0.74],
+
+        // --- Science, Energy &amp; Environment (21) ---
+        [&quot;Battery &amp; Energy Storage Engineer&quot;, &quot;Science, Energy &amp; Environment&quot;, 0.76, 0.74, 0.38, 0.36, 0.25, 0.80],
+        [&quot;Grid &amp; Renewable Integration Engineer&quot;, &quot;Science, Energy &amp; Environment&quot;, 0.75, 0.73, 0.38, 0.37, 0.24, 0.80],
+        [&quot;Chemical &amp; Process Engineer&quot;, &quot;Science, Energy &amp; Environment&quot;, 0.78, 0.78, 0.48, 0.34, 0.27, 0.77],
+        [&quot;Solar &amp; Wind Field Technician&quot;, &quot;Science, Energy &amp; Environment&quot;, 0.69, 0.73, 0.68, 0.40, 0.23, 0.79],
+        [&quot;Water &amp; Wastewater Plant Operator&quot;, &quot;Science, Energy &amp; Environment&quot;, 0.80, 0.84, 0.62, 0.29, 0.34, 0.74],
+        [&quot;Environmental &amp; Climate Scientist&quot;, &quot;Science, Energy &amp; Environment&quot;, 0.76, 0.74, 0.34, 0.36, 0.25, 0.78],
+        [&quot;Hydrologist &amp; Water Resources Specialist&quot;, &quot;Science, Energy &amp; Environment&quot;, 0.75, 0.74, 0.32, 0.36, 0.24, 0.77],
+        [&quot;Geologist &amp; Earth Systems Scientist&quot;, &quot;Science, Energy &amp; Environment&quot;, 0.74, 0.73, 0.38, 0.37, 0.24, 0.76],
+        [&quot;Materials &amp; Nanotech Scientist&quot;, &quot;Science, Energy &amp; Environment&quot;, 0.79, 0.76, 0.42, 0.34, 0.27, 0.79],
+        [&quot;Nuclear &amp; Reactor Operations Specialist&quot;, &quot;Science, Energy &amp; Environment&quot;, 0.76, 0.78, 0.46, 0.34, 0.26, 0.76],
+        [&quot;Atmospheric &amp; Meteorological Analyst&quot;, &quot;Science, Energy &amp; Environment&quot;, 0.84, 0.83, 0.24, 0.28, 0.34, 0.75],
+        [&quot;Carbon Capture &amp; Sustainability Engineer&quot;, &quot;Science, Energy &amp; Environment&quot;, 0.75, 0.74, 0.38, 0.36, 0.25, 0.79],
+        [&quot;Agronomy &amp; Precision Farm Scientist&quot;, &quot;Science, Energy &amp; Environment&quot;, 0.77, 0.78, 0.64, 0.33, 0.29, 0.76],
+        [&quot;Marine &amp; Oceanographic Scientist&quot;, &quot;Science, Energy &amp; Environment&quot;, 0.74, 0.73, 0.40, 0.37, 0.24, 0.76],
+        [&quot;Ecology &amp; Conservation Specialist&quot;, &quot;Science, Energy &amp; Environment&quot;, 0.70, 0.69, 0.44, 0.41, 0.21, 0.77],
+        [&quot;Energy Efficiency &amp; Grid Auditor&quot;, &quot;Science, Energy &amp; Environment&quot;, 0.83, 0.84, 0.36, 0.29, 0.34, 0.75],
+        [&quot;Photovoltaics &amp; Microgrid Specialist&quot;, &quot;Science, Energy &amp; Environment&quot;, 0.74, 0.73, 0.44, 0.37, 0.24, 0.78],
+        [&quot;Geospatial &amp; Remote Sensing Analyst&quot;, &quot;Science, Energy &amp; Environment&quot;, 0.86, 0.85, 0.34, 0.26, 0.38, 0.75],
+        [&quot;Industrial Hygiene &amp; Safety Scientist&quot;, &quot;Science, Energy &amp; Environment&quot;, 0.73, 0.73, 0.36, 0.38, 0.23, 0.76],
+        [&quot;Biofuel &amp; Bioprocess Engineer&quot;, &quot;Science, Energy &amp; Environment&quot;, 0.76, 0.76, 0.46, 0.35, 0.26, 0.77],
+        [&quot;Utility Meter &amp; Field Operations Tech&quot;, &quot;Science, Energy &amp; Environment&quot;, 0.82, 0.88, 0.72, 0.24, 0.44, 0.71],
+
+        // --- Education, Public Service &amp; Advisory (21) ---
+        [&quot;Curriculum &amp; Assessment Designer&quot;, &quot;Education, Public Service &amp; Advisory&quot;, 0.81, 0.80, 0.16, 0.31, 0.33, 0.75],
+        [&quot;Academic &amp; Career Advisor&quot;, &quot;Education, Public Service &amp; Advisory&quot;, 0.75, 0.73, 0.16, 0.37, 0.26, 0.76],
+        [&quot;Policy &amp; Regulatory Analyst&quot;, &quot;Education, Public Service &amp; Advisory&quot;, 0.80, 0.78, 0.16, 0.33, 0.31, 0.75],
+        [&quot;Urban &amp; Regional Planner&quot;, &quot;Education, Public Service &amp; Advisory&quot;, 0.76, 0.74, 0.26, 0.36, 0.26, 0.76],
+        [&quot;Permit &amp; Licensing Records Clerk&quot;, &quot;Education, Public Service &amp; Advisory&quot;, 0.94, 0.97, 0.22, 0.15, 0.86, 0.65],
+        [&quot;University &amp; Technical Instructor&quot;, &quot;Education, Public Service &amp; Advisory&quot;, 0.68, 0.66, 0.20, 0.43, 0.20, 0.77],
+        [&quot;Early Childhood &amp; K-12 Educator&quot;, &quot;Education, Public Service &amp; Advisory&quot;, 0.63, 0.65, 0.26, 0.47, 0.18, 0.77],
+        [&quot;Special Education Specialist&quot;, &quot;Education, Public Service &amp; Advisory&quot;, 0.60, 0.62, 0.28, 0.50, 0.16, 0.78],
+        [&quot;Public Health &amp; Epidemiology Analyst&quot;, &quot;Education, Public Service &amp; Advisory&quot;, 0.82, 0.81, 0.22, 0.30, 0.34, 0.76],
+        [&quot;Economic &amp; Labor Policy Economist&quot;, &quot;Education, Public Service &amp; Advisory&quot;, 0.83, 0.80, 0.16, 0.29, 0.33, 0.75],
+        [&quot;Emergency Management Coordinator&quot;, &quot;Education, Public Service &amp; Advisory&quot;, 0.72, 0.70, 0.34, 0.39, 0.23, 0.76],
+        [&quot;Library &amp; Information Archivist&quot;, &quot;Education, Public Service &amp; Advisory&quot;, 0.88, 0.90, 0.44, 0.22, 0.48, 0.70],
+        [&quot;Corporate &amp; Public Affairs Advisor&quot;, &quot;Education, Public Service &amp; Advisory&quot;, 0.74, 0.70, 0.16, 0.38, 0.24, 0.76],
+        [&quot;Grant &amp; Program Evaluation Analyst&quot;, &quot;Education, Public Service &amp; Advisory&quot;, 0.82, 0.81, 0.16, 0.30, 0.34, 0.75],
+        [&quot;Workforce &amp; Skills Training Specialist&quot;, &quot;Education, Public Service &amp; Advisory&quot;, 0.73, 0.71, 0.22, 0.38, 0.24, 0.77],
+        [&quot;Municipal &amp; Infrastructure Planner&quot;, &quot;Education, Public Service &amp; Advisory&quot;, 0.75, 0.73, 0.30, 0.37, 0.25, 0.76],
+        [&quot;Intelligence &amp; Geopolitical Analyst&quot;, &quot;Education, Public Service &amp; Advisory&quot;, 0.81, 0.78, 0.18, 0.32, 0.30, 0.76],
+        [&quot;Nonprofit &amp; Civic Strategy Director&quot;, &quot;Education, Public Service &amp; Advisory&quot;, 0.71, 0.66, 0.16, 0.41, 0.21, 0.77],
+        [&quot;Code Enforcement &amp; Zoning Inspector&quot;, &quot;Education, Public Service &amp; Advisory&quot;, 0.78, 0.80, 0.42, 0.32, 0.31, 0.74],
+        [&quot;Adult &amp; Vocational Literacy Coach&quot;, &quot;Education, Public Service &amp; Advisory&quot;, 0.66, 0.65, 0.22, 0.45, 0.19, 0.77],
+        [&quot;Public Transit &amp; Mobility Planner&quot;, &quot;Education, Public Service &amp; Advisory&quot;, 0.77, 0.75, 0.36, 0.35, 0.27, 0.76]
+      ];
+
+      /* =====================================================================
+         2. APPLICATION STATE &amp; DOM REFERENCES
+         ===================================================================== */
+      const state = {
+        careerIndex: 0, // &quot;Nursing &amp; Care&quot;
+        monthIndex: 0,  // 0 = Dec 2026 .. 179 = Nov 2041
+        hoverMonth: null,
+        timelineOpen: true,
+        modalOpen: false,
+        industryFilter: &quot;All&quot;,
+        scale: 1,
+        frameLeft: 0,
+        frameTop: 0,
+        frameW: STAGE_W,
+        frameH: STAGE_H,
+        isScrubbing: false,
+        activePointerId: null,
+        wheelAccumulator: 0
+      };
+
+      const dom = {
+        aspectLock: document.getElementById(&quot;aspect-lock&quot;),
+        stage: document.getElementById(&quot;stage-16x9&quot;),
+
+        careerSelectorBtn: document.getElementById(&quot;career-selector-btn&quot;),
+        headerCareerName: document.getElementById(&quot;header-career-name&quot;),
+        closeReopenBtn: document.getElementById(&quot;close-reopen-btn&quot;),
+        nextCareerBtn: document.getElementById(&quot;next-career-btn&quot;),
+
+        scrubDatePill: document.getElementById(&quot;scrub-date-pill&quot;),
+        timelineMonthReadout: document.getElementById(&quot;timeline-month-readout&quot;),
+        barsContainer: document.getElementById(&quot;timeline-bars&quot;),
+        yearsAxis: document.getElementById(&quot;timeline-years-axis&quot;),
+        timelineClosedOverlay: document.getElementById(&quot;timeline-closed-overlay&quot;),
+        reopenTimelineBtn: document.getElementById(&quot;reopen-timeline-btn&quot;),
+
+        valSi: document.getElementById(&quot;val-si&quot;),
+        fillSi: document.getElementById(&quot;fill-si&quot;),
+        valGrowth: document.getElementById(&quot;val-growth&quot;),
+        fillGrowth: document.getElementById(&quot;fill-growth&quot;),
+        valHuman: document.getElementById(&quot;val-human&quot;),
+        fillHuman: document.getElementById(&quot;fill-human&quot;),
+        valRobotics: document.getElementById(&quot;val-robotics&quot;),
+        fillRobotics: document.getElementById(&quot;fill-robotics&quot;),
+        valRoutine: document.getElementById(&quot;val-routine&quot;),
+        fillRoutine: document.getElementById(&quot;fill-routine&quot;),
+        valSkills: document.getElementById(&quot;val-skills&quot;),
+        fillSkills: document.getElementById(&quot;fill-skills&quot;),
+
+        modalBackdrop: document.getElementById(&quot;modal-backdrop&quot;),
+        modalCareerCount: document.getElementById(&quot;modal-career-count&quot;),
+        industryFilterSelect: document.getElementById(&quot;industry-filter-select&quot;),
+        modalCloseBtn: document.getElementById(&quot;modal-close-btn&quot;),
+        modalCareerGrid: document.getElementById(&quot;modal-career-grid&quot;)
+      };
+
+      const monthBars = [];
+
+      function clamp(val, min, max) {
+        return Math.max(min, Math.min(max, val));
+      }
+
+      /* =====================================================================
+         3. 16:9 ASPECT LOCK, INVERSE COORDINATE MAPPING
+         ===================================================================== */
+      function updateStageTransform() {
+        if (!dom.aspectLock || !dom.stage) return;
+
+        const vw = Math.max(1, window.innerWidth || document.documentElement.clientWidth || STAGE_W);
+        const vh = Math.max(1, window.innerHeight || document.documentElement.clientHeight || STAGE_H);
+        const frameW = Math.min(vw, vh * STAGE_RATIO);
+        const frameH = frameW / STAGE_RATIO;
+        const frameLeft = (vw - frameW) / 2;
+        const frameTop = (vh - frameH) / 2;
+        const scale = frameW / STAGE_W;
+
+        state.frameLeft = frameLeft;
+        state.frameTop = frameTop;
+        state.frameW = frameW;
+        state.frameH = frameH;
+        state.scale = scale;
+
+        dom.aspectLock.style.left = `${frameLeft}px`;
+        dom.aspectLock.style.top = `${frameTop}px`;
+        dom.aspectLock.style.width = `${frameW}px`;
+        dom.aspectLock.style.height = `${frameH}px`;
+        dom.aspectLock.style.transformOrigin = &quot;center center&quot;;
+
+        dom.aspectLock.style.transform = &quot;none&quot;;
+        dom.stage.style.left = &quot;0px&quot;;
+        dom.stage.style.top = &quot;0px&quot;;
+        dom.stage.style.transform = `scale(${scale})`;
+      }
+
+      function clientToVirtual(clientX, clientY) {
+        const localX = clientX - state.frameLeft;
+        const localY = clientY - state.frameTop;
+        const safeScale = state.scale || 1;
+        return {
+          x: clamp(localX / safeScale, 0, STAGE_W),
+          y: clamp(localY / safeScale, 0, STAGE_H)
+        };
+      }
+
+      /* =====================================================================
+         4. CAREER TRAJECTORY &amp; METRIC MODEL (DEC 2026 – NOV 2041)
+         ===================================================================== */
+      function getDateFromMonth(mIdx) {
+        const idx = clamp(mIdx, 0, MONTH_COUNT - 1);
+        const totalMonths = START_YEAR * 12 + START_MONTH + idx;
+        return {
+          year: Math.floor(totalMonths / 12),
+          month: totalMonths % 12
+        };
+      }
+
+      function formatMonth(mIdx) {
+        const { year, month } = getDateFromMonth(mIdx);
+        return `${MONTH_NAMES[month]} ${year}`;
+      }
+
+      function computeCareerMonthMetrics(career, mIdx) {
+        const [, , siW, routineW, roboticsW, humanFloor, earlyAccel, baseGrowth] = career;
+
+        // Month 0 (Dec 2026): baseline state starting green across all 150 careers
+        if (mIdx === 0) {
+          return {
+            superintelligenceImpact: Math.round(clamp(5 + siW * 3, 5, 12)),
+            jobGrowth: Math.round(clamp(baseGrowth * 100, 62, 82)),
+            humanSkillValue: Math.round(clamp(58 + humanFloor * 26, 56, 82)),
+            roboticsImpact: Math.round(clamp(6 + roboticsW * 10, 6, 18)),
+            routineTasksAutomated: Math.round(clamp(6 + routineW * 10, 6, 18)),
+            newSkillsNeeded: Math.round(clamp(24 + earlyAccel * 24, 24, 52)),
+            status: &quot;green&quot;
+          };
+        }
+
+        const progress = clamp(mIdx / (MONTH_COUNT - 1), 0, 1);
+
+        // Accelerated early disruption for clerical, booking, scheduling, and routine roles
+        // before 2037 (month 132), while resilient care/trade roles hold green/amber longer.
+        const exponent = clamp(0.82 - earlyAccel * 0.38, 0.42, 0.82);
+        const curve = clamp(
+          Math.pow(progress, exponent) * (0.94 + earlyAccel * 0.44),
+          0,
+          1.42
+        );
+
+        const superintelligenceImpact = Math.round(clamp(7 + curve * siW * 88, 7, 96));
+        const routineTasksAutomated = Math.round(clamp(8 + curve * routineW * 90, 8, 99));
+        const roboticsImpact = Math.round(clamp(8 + curve * roboticsW * 88, 8, 96));
+
+        const disruptionPressure = clamp(
+          (superintelligenceImpact * 0.34 + routineTasksAutomated * 0.38 + roboticsImpact * 0.28) / 100,
+          0,
+          1
+        );
+
+        const startGrowthPct = Math.round(baseGrowth * 100);
+        const minGrowthPct = Math.round(clamp(8 + humanFloor * 22, 8, 34));
+        const jobGrowth = Math.round(
+          clamp(startGrowthPct - disruptionPressure * (startGrowthPct - minGrowthPct), minGrowthPct, 84)
+        );
+
+        const floorPct = Math.round(humanFloor * 100);
+        const startHumanPct = Math.round(clamp(floorPct + 16, 26, 84));
+        const humanSkillValue = Math.round(
+          clamp(startHumanPct - disruptionPressure * (startHumanPct - floorPct), floorPct, 84)
+        );
+
+        const newSkillsNeeded = Math.round(
+          clamp(28 + progress * 48 + earlyAccel * 18, 28, 95)
+        );
+
+        let status = &quot;green&quot;;
+        if (mIdx &lt;= 4 || (jobGrowth &gt;= 56 &amp;&amp; routineTasksAutomated &lt; 45)) {
+          status = &quot;green&quot;;
+        } else if (jobGrowth &gt;= 30 &amp;&amp; routineTasksAutomated &lt; 74) {
+          status = &quot;amber&quot;;
+        } else {
+          status = &quot;red&quot;;
+        }
+
+        return {
+          superintelligenceImpact,
+          jobGrowth,
+          humanSkillValue,
+          roboticsImpact,
+          routineTasksAutomated,
+          newSkillsNeeded,
+          status
+        };
+      }
+
+      function statusColorHex(status) {
+        if (status === &quot;green&quot;) return &quot;#16a34a&quot;;
+        if (status === &quot;amber&quot;) return &quot;#eab308&quot;;
+        return &quot;#ef4444&quot;;
+      }
+
+      /* =====================================================================
+         5. TIMELINE &amp; METRICS RENDERING
+         ===================================================================== */
+      function buildTimelineBars() {
+        if (!dom.barsContainer || !dom.yearsAxis) return;
+
+        dom.barsContainer.innerHTML = &quot;&quot;;
+        monthBars.length = 0;
+
+        for (let m = 0; m &lt; MONTH_COUNT; m++) {
+          const bar = document.createElement(&quot;div&quot;);
+          bar.className = &quot;month-bar&quot;;
+          bar.dataset.month = String(m);
+          dom.barsContainer.appendChild(bar);
+          monthBars.push(bar);
+        }
+
+        dom.yearsAxis.innerHTML = &quot;&quot;;
+        const years = [2027, 2029, 2031, 2033, 2035, 2037, 2039, 2041];
+        years.forEach((yr) =&gt; {
+          const offset = (yr - START_YEAR) * 12 - START_MONTH;
+          if (offset &gt;= 0 &amp;&amp; offset &lt; MONTH_COUNT) {
+            const centerStageX = (offset + 0.5) * (BAR_WIDTH_STAGE + BAR_GAP_STAGE);
+            const pct = (centerStageX / TRACK_WIDTH_STAGE) * 100;
+            const lbl = document.createElement(&quot;span&quot;);
+            lbl.className = &quot;year-label&quot;;
+            lbl.style.left = `${pct}%`;
+            lbl.textContent = String(yr);
+            dom.yearsAxis.appendChild(lbl);
+          }
+        });
+      }
+
+      function repaintTimeline() {
+        const career = CAREERS[state.careerIndex];
+        for (let m = 0; m &lt; MONTH_COUNT; m++) {
+          const metrics = computeCareerMonthMetrics(career, m);
+          if (monthBars[m]) {
+            monthBars[m].style.backgroundColor = statusColorHex(metrics.status);
+          }
+        }
+        updateScrubVisuals();
+      }
+
+      /**
+       * Computes the exact center X of month bar `mIdx` inside `#timeline-panel`
+       * in 1600x900 virtual stage coordinates, matching the 1472px bar grid
+       * with 2px gaps and 28px panel left padding across 0deg and 90deg.
+       */
+      function getMonthBarCenterInPanelStage(mIdx) {
+        const clampedIdx = clamp(Math.round(mIdx), 0, MONTH_COUNT - 1);
+        const barCenterInTrack = clampedIdx * (BAR_WIDTH_STAGE + BAR_GAP_STAGE) + BAR_WIDTH_STAGE / 2;
+        return PANEL_LEFT_PADDING + barCenterInTrack;
+      }
+
+      function displayedMonth() {
+        return state.hoverMonth === null ? state.monthIndex : state.hoverMonth;
+      }
+
+      function updateScrubVisuals() {
+        const previewMonth = displayedMonth();
+
+        for (let m = 0; m &lt; MONTH_COUNT; m++) {
+          const bar = monthBars[m];
+          if (!bar) continue;
+          bar.classList.toggle(&quot;is-active&quot;, m === previewMonth);
+        }
+
+        const previewCenterInPanel = getMonthBarCenterInPanelStage(previewMonth);
+        const pillLeftInPanel = clamp(previewCenterInPanel, 72, 1456);
+        if (dom.scrubDatePill) {
+          dom.scrubDatePill.style.left = `${pillLeftInPanel}px`;
+          dom.scrubDatePill.textContent = formatMonth(previewMonth);
+        }
+
+        if (dom.timelineMonthReadout) {
+          dom.timelineMonthReadout.textContent = `${formatMonth(previewMonth)} · Month ${previewMonth + 1} / ${MONTH_COUNT}`;
+        }
+
+        if (dom.barsContainer) {
+          dom.barsContainer.setAttribute(&quot;aria-valuenow&quot;, String(state.monthIndex));
+        }
+      }
+
+      function setBarMetric(valEl, fillEl, pct, palette) {
+        if (!valEl || !fillEl) return;
+        const clean = clamp(Math.round(pct), 0, 100);
+        valEl.textContent = `${clean}%`;
+        fillEl.style.width = `${clean}%`;
+
+        let color;
+        if (palette === &quot;positive&quot;) {
+          color = clean &gt;= 55 ? &quot;#10b981&quot; : clean &gt;= 32 ? &quot;#38bdf8&quot; : &quot;#f59e0b&quot;;
+        } else if (palette === &quot;adaptation&quot;) {
+          color = clean &gt;= 60 ? &quot;#14b8a6&quot; : clean &gt;= 38 ? &quot;#38bdf8&quot; : &quot;#a855f7&quot;;
+        } else if (palette === &quot;robotics&quot;) {
+          color = clean &lt; 35 ? &quot;#f59e0b&quot; : clean &lt; 65 ? &quot;#f97316&quot; : &quot;#ef4444&quot;;
+        } else if (palette === &quot;routine&quot;) {
+          color = clean &lt; 35 ? &quot;#a855f7&quot; : clean &lt; 65 ? &quot;#f59e0b&quot; : &quot;#ef4444&quot;;
+        } else {
+          color = clean &lt; 35 ? &quot;#f43f5e&quot; : clean &lt; 65 ? &quot;#f59e0b&quot; : &quot;#ef4444&quot;;
+        }
+
+        valEl.style.color = color;
+        fillEl.style.backgroundColor = color;
+      }
+
+      function renderMetricsAndCareer() {
+        const career = CAREERS[state.careerIndex];
+        const m = computeCareerMonthMetrics(career, displayedMonth());
+
+        setBarMetric(dom.valSi, dom.fillSi, m.superintelligenceImpact, &quot;risk&quot;);
+        setBarMetric(dom.valGrowth, dom.fillGrowth, m.jobGrowth, &quot;positive&quot;);
+        setBarMetric(dom.valHuman, dom.fillHuman, m.humanSkillValue, &quot;positive&quot;);
+        setBarMetric(dom.valRobotics, dom.fillRobotics, m.roboticsImpact, &quot;robotics&quot;);
+        setBarMetric(dom.valRoutine, dom.fillRoutine, m.routineTasksAutomated, &quot;routine&quot;);
+        setBarMetric(dom.valSkills, dom.fillSkills, m.newSkillsNeeded, &quot;adaptation&quot;);
+
+        fitCareerName(career[0]);
+      }
+
+      function fitCareerName(name) {
+        const label = dom.headerCareerName;
+        if (!label) return;
+        label.textContent = name;
+        const portrait = window.matchMedia(&quot;(max-width: 760px) and (orientation: portrait)&quot;).matches;
+        const width = label.clientWidth;
+        if (!width || label.dataset.fitted === name + &quot;|&quot; + width + &quot;|&quot; + portrait) return;
+        label.dataset.fitted = name + &quot;|&quot; + width + &quot;|&quot; + portrait;
+        label.style.whiteSpace = &quot;nowrap&quot;;
+        for (let size = portrait ? 26 : 44; size &gt;= 16; size--) {
+          if (size === (portrait ? 23 : 32)) label.style.whiteSpace = &quot;normal&quot;;
+          label.style.fontSize = size + &quot;px&quot;;
+          if (label.scrollWidth &lt;= width &amp;&amp; label.scrollHeight &lt;= 66) break;
+        }
+      }
+
+      function selectCareer(idx) {
+        const total = CAREERS.length;
+        state.careerIndex = ((idx % total) + total) % total;
+        repaintTimeline();
+        renderMetricsAndCareer();
+        if (state.modalOpen) {
+          renderCareerModalButtons();
+        }
+      }
+
+      function selectMonth(mIdx) {
+        state.hoverMonth = null;
+        state.monthIndex = clamp(Math.round(mIdx), 0, MONTH_COUNT - 1);
+        updateScrubVisuals();
+        renderMetricsAndCareer();
+      }
+
+      function setTimelineOpen(open) {
+        state.timelineOpen = Boolean(open);
+        if (dom.timelineClosedOverlay) {
+          dom.timelineClosedOverlay.classList.toggle(&quot;is-visible&quot;, !state.timelineOpen);
+        }
+        if (dom.closeReopenBtn) {
+          dom.closeReopenBtn.textContent = state.timelineOpen ? &quot;Close&quot; : &quot;Reopen&quot;;
+        }
+      }
+
+      /* =====================================================================
+         6. TIMELINE POINTER, TOUCH &amp; WHEEL SCRUBBING
+         ===================================================================== */
+      function pointerMonth(clientX) {
+        const bounds = dom.barsContainer.getBoundingClientRect();
+        if (!bounds.width) return state.monthIndex;
+        const fraction = clamp((clientX - bounds.left) / bounds.width, 0, 0.999999);
+        return Math.floor(fraction * MONTH_COUNT);
+      }
+
+      function handleTimelinePointerDown(e) {
+        if (!state.timelineOpen) return;
+        if (e.pointerType === &quot;mouse&quot; &amp;&amp; e.button !== 0) return;
+
+        e.preventDefault();
+        state.isScrubbing = true;
+        state.activePointerId = e.pointerId;
+
+        if (dom.barsContainer &amp;&amp; dom.barsContainer.setPointerCapture) {
+          try {
+            dom.barsContainer.setPointerCapture(e.pointerId);
+          } catch (_) {
+            // Ignore synthetic capture failures
+          }
+        }
+
+        const m = pointerMonth(e.clientX);
+        selectMonth(m);
+      }
+
+      function handleTimelinePointerMove(e) {
+        if (!state.timelineOpen) return;
+
+        const m = pointerMonth(e.clientX);
+
+        if (state.isScrubbing &amp;&amp; (state.activePointerId === null || state.activePointerId === e.pointerId)) {
+          selectMonth(m);
+        } else if (!state.isScrubbing &amp;&amp; e.pointerType === &quot;mouse&quot; &amp;&amp; state.hoverMonth !== m) {
+          state.hoverMonth = m;
+          updateScrubVisuals();
+          renderMetricsAndCareer();
+        }
+      }
+
+      function handleTimelinePointerUp(e) {
+        if (state.activePointerId !== null &amp;&amp; e.pointerId !== state.activePointerId) return;
+        state.isScrubbing = false;
+        state.activePointerId = null;
+        if (dom.barsContainer &amp;&amp; dom.barsContainer.releasePointerCapture) {
+          try {
+            dom.barsContainer.releasePointerCapture(e.pointerId);
+          } catch (_) {
+            // Ignore release errors
+          }
+        }
+      }
+
+      function handleTimelineWheel(e) {
+        if (!state.timelineOpen || state.modalOpen) return;
+        e.preventDefault();
+
+        const delta = Math.abs(e.deltaX) &gt; Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        const pixels = e.deltaMode === 1 ? delta * 28 : e.deltaMode === 2 ? delta * 280 : delta;
+        state.wheelAccumulator += pixels;
+
+        const stepThreshold = 28;
+        if (Math.abs(state.wheelAccumulator) &gt;= stepThreshold) {
+          const steps = Math.trunc(state.wheelAccumulator / stepThreshold);
+          state.wheelAccumulator -= steps * stepThreshold;
+          selectMonth(state.monthIndex + steps);
+        }
+      }
+
+      /* =====================================================================
+         7. INDUSTRY-FILTERED SELECTOR MODAL (150 CAREERS / 7 INDUSTRIES)
+         ===================================================================== */
+      function populateIndustryFilter() {
+        if (!dom.industryFilterSelect) return;
+        dom.industryFilterSelect.innerHTML = &quot;&quot;;
+
+        const allOption = document.createElement(&quot;option&quot;);
+        allOption.value = &quot;All&quot;;
+        allOption.textContent = `All Industries (${CAREERS.length})`;
+        dom.industryFilterSelect.appendChild(allOption);
+
+        INDUSTRIES.forEach((industry) =&gt; {
+          const count = CAREERS.filter((c) =&gt; c[1] === industry).length;
+          const opt = document.createElement(&quot;option&quot;);
+          opt.value = industry;
+          opt.textContent = `${industry} (${count})`;
+          dom.industryFilterSelect.appendChild(opt);
+        });
+
+        dom.industryFilterSelect.value = state.industryFilter;
+      }
+
+      function getFilteredCareers() {
+        const selected = (state.industryFilter || &quot;All&quot;).trim().toLowerCase();
+        if (selected === &quot;all&quot;) {
+          return CAREERS.map((career, idx) =&gt; ({ career, idx }));
+        }
+        return CAREERS
+          .map((career, idx) =&gt; ({ career, idx }))
+          .filter(({ career }) =&gt; career[1].trim().toLowerCase() === selected);
+      }
+
+      function renderCareerModalButtons() {
+        if (!dom.modalCareerGrid) return;
+
+        const filtered = getFilteredCareers();
+        if (dom.modalCareerCount) {
+          dom.modalCareerCount.textContent = `${filtered.length} Careers`;
+        }
+
+        dom.modalCareerGrid.innerHTML = &quot;&quot;;
+
+        filtered.forEach(({ career, idx }) =&gt; {
+          const btn = document.createElement(&quot;button&quot;);
+          btn.type = &quot;button&quot;;
+          btn.className = &quot;career-select-btn&quot;;
+          if (idx === state.careerIndex) {
+            btn.classList.add(&quot;is-selected&quot;);
+          }
+          // Career-name-only button text
+          btn.textContent = career[0];
+          btn.setAttribute(&quot;role&quot;, &quot;listitem&quot;);
+
+          btn.addEventListener(&quot;click&quot;, () =&gt; {
+            selectCareer(idx);
+            closeCareerModal();
+          });
+
+          dom.modalCareerGrid.appendChild(btn);
+        });
+
+        dom.modalCareerGrid.scrollTop = 0;
+      }
+
+      function openCareerModal() {
+        state.modalOpen = true;
+        dom.careerSelectorBtn.setAttribute(&quot;aria-expanded&quot;, &quot;true&quot;);
+        if (dom.industryFilterSelect) {
+          dom.industryFilterSelect.value = state.industryFilter;
+        }
+        renderCareerModalButtons();
+        if (dom.modalBackdrop) {
+          dom.modalBackdrop.classList.add(&quot;is-open&quot;);
+        }
+      }
+
+      function closeCareerModal() {
+        state.modalOpen = false;
+        dom.careerSelectorBtn.setAttribute(&quot;aria-expanded&quot;, &quot;false&quot;);
+        if (dom.modalBackdrop) {
+          dom.modalBackdrop.classList.remove(&quot;is-open&quot;);
+        }
+      }
+
+      /* =====================================================================
+         8. EVENT BINDINGS &amp; INITIALIZATION
+         ===================================================================== */
+      function bindEvents() {
+        window.addEventListener(&quot;resize&quot;, updateStageTransform);
+        window.addEventListener(&quot;orientationchange&quot;, () =&gt; {
+          updateStageTransform();
+          setTimeout(updateStageTransform, 120);
+        });
+
+        if (dom.stage) {
+          dom.stage.addEventListener(&quot;pointerdown&quot;, (e) =&gt; {
+            const pt = clientToVirtual(e.clientX, e.clientY);
+            dom.stage.dataset.virtualX = String(Math.round(pt.x));
+            dom.stage.dataset.virtualY = String(Math.round(pt.y));
+          }, { capture: true });
+        }
+
+        if (dom.careerSelectorBtn) {
+          dom.careerSelectorBtn.addEventListener(&quot;click&quot;, openCareerModal);
+        }
+
+        // Advance sequentially through all 150 careers (149 wraps back to 0)
+        if (dom.nextCareerBtn) {
+          dom.nextCareerBtn.addEventListener(&quot;click&quot;, () =&gt; {
+            selectCareer(state.careerIndex + 1);
+          });
+        }
+
+        if (dom.closeReopenBtn) {
+          dom.closeReopenBtn.addEventListener(&quot;click&quot;, () =&gt; {
+            window.parent.postMessage(&quot;foretell:close-career-timeline&quot;, &quot;*&quot;);
+          });
+        }
+
+        if (dom.reopenTimelineBtn) {
+          dom.reopenTimelineBtn.addEventListener(&quot;click&quot;, () =&gt; {
+            setTimelineOpen(true);
+          });
+        }
+
+        if (dom.barsContainer) {
+          dom.barsContainer.addEventListener(&quot;pointerdown&quot;, handleTimelinePointerDown);
+          dom.barsContainer.addEventListener(&quot;pointermove&quot;, handleTimelinePointerMove);
+          dom.barsContainer.addEventListener(&quot;pointerup&quot;, handleTimelinePointerUp);
+          dom.barsContainer.addEventListener(&quot;pointercancel&quot;, handleTimelinePointerUp);
+          dom.barsContainer.addEventListener(&quot;pointerleave&quot;, () =&gt; {
+            if (!state.isScrubbing) {
+              state.hoverMonth = null;
+              updateScrubVisuals();
+              renderMetricsAndCareer();
+            }
+          });
+          const timelinePanel = document.getElementById(&quot;timeline-panel&quot;);
+          timelinePanel.addEventListener(&quot;wheel&quot;, handleTimelineWheel, { passive: false });
+          dom.barsContainer.addEventListener(&quot;keydown&quot;, (e) =&gt; {
+            if (e.key === &quot;ArrowLeft&quot;) {
+              e.preventDefault();
+              selectMonth(state.monthIndex - 1);
+            } else if (e.key === &quot;ArrowRight&quot;) {
+              e.preventDefault();
+              selectMonth(state.monthIndex + 1);
+            } else if (e.key === &quot;Home&quot;) {
+              e.preventDefault();
+              selectMonth(0);
+            } else if (e.key === &quot;End&quot;) {
+              e.preventDefault();
+              selectMonth(MONTH_COUNT - 1);
+            }
+          });
+        }
+
+        if (dom.industryFilterSelect) {
+          const onFilterChange = () =&gt; {
+            state.industryFilter = dom.industryFilterSelect.value;
+            renderCareerModalButtons();
+          };
+          dom.industryFilterSelect.addEventListener(&quot;change&quot;, onFilterChange);
+          dom.industryFilterSelect.addEventListener(&quot;input&quot;, onFilterChange);
+          dom.industryFilterSelect.addEventListener(&quot;pointerdown&quot;, (e) =&gt; {
+            e.stopPropagation();
+          });
+          dom.industryFilterSelect.addEventListener(&quot;touchstart&quot;, (e) =&gt; {
+            e.stopPropagation();
+          }, { passive: true });
+        }
+
+        if (dom.modalCloseBtn) {
+          dom.modalCloseBtn.addEventListener(&quot;click&quot;, closeCareerModal);
+        }
+
+        if (dom.modalBackdrop) {
+          dom.modalBackdrop.addEventListener(&quot;click&quot;, (e) =&gt; {
+            if (e.target === dom.modalBackdrop) {
+              closeCareerModal();
+            }
+          });
+        }
+
+        window.addEventListener(&quot;keydown&quot;, (e) =&gt; {
+          if (e.key === &quot;Escape&quot; &amp;&amp; state.modalOpen) {
+            closeCareerModal();
+          }
+        });
+      }
+
+      function init() {
+        try {
+          updateStageTransform();
+          buildTimelineBars();
+          populateIndustryFilter();
+          bindEvents();
+          setTimelineOpen(true);
+          repaintTimeline();
+          renderMetricsAndCareer();
+          if (dom.headerCareerName &amp;&amp; typeof ResizeObserver === &quot;function&quot;) {
+            const observer = new ResizeObserver(() =&gt; {
+              fitCareerName(CAREERS[state.careerIndex][0]);
+            });
+            observer.observe(dom.headerCareerName);
+          }
+        } catch (err) {
+          console.error(&quot;Failed to initialize timeline stage:&quot;, err);
+        }
+      }
+
+      if (document.readyState === &quot;loading&quot;) {
+        document.addEventListener(&quot;DOMContentLoaded&quot;, init);
+      } else {
+        init();
+      }
+    })();
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
+
 <script>
 (function() {
   'use strict';
@@ -2893,7 +4669,7 @@ R();
     if (!id) {
       try { id = location.hash.slice(1); } catch (e) {}
     }
-    if (!findArticlePage(id) && !PAGES.some(function(p) { return p[0] === id; })) {
+    if (id !== 'career-timeline' && !findArticlePage(id) && !PAGES.some(function(p) { return p[0] === id; })) {
       id = 'home';
     }
     clearTimeout(closingTimer);
@@ -2901,7 +4677,19 @@ R();
 
     firstLoad = false;
     if (shutter) shutter.classList.remove('active');
+    var frame = document.getElementById('career-timeline-app');
+    var showTimeline = id === 'career-timeline';
+    var returning = !showTimeline && !frame.hidden;
+    frame.hidden = !showTimeline;
+    document.body.classList.toggle('career-timeline-open', showTimeline);
+    if (showTimeline) {
+      frame.focus({ preventScroll: true });
+      return;
+    }
     applyRoute(id);
+    if (returning && id === 'initiatives') {
+      document.getElementById('career-timeline-card').focus({ preventScroll: true });
+    }
   }
 
   // =========================================================================
@@ -3409,6 +5197,18 @@ R();
     fitRAF = requestAnimationFrame(fitDigits);
   }
 
+  window.addEventListener('message', function(event) {
+    var frame = document.getElementById('career-timeline-app');
+    if (frame.hidden || event.source !== frame.contentWindow ||
+        event.data !== 'foretell:close-career-timeline') return;
+
+    try {
+      window.history.replaceState(null, '', '#initiatives');
+    } catch (_) {
+      window.location.hash = 'initiatives';
+    }
+    route('initiatives');
+  });
   window.addEventListener('hashchange', function() { route(); });
   window.addEventListener('resize', function() {
     syncShutterBounds();
