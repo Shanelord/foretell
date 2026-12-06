@@ -2118,6 +2118,178 @@ th.s2 {
     <p>Because preparing students for a shifting economy requires bridging classrooms, employers, and public policy, Foretell deliberately brings together multidisciplinary leaders rather than relying solely on traditional academic credentials. Collectively, Foretell&#x27;s leadership, board, and senior contributors bring director-level experience in managing and fulfilling over a dozen government grants and federally funded programs, alongside large-scale educational outreach, workforce simulation, and public-private innovation.</p>
     <p>Team members and board strategists have led major strategy, creative direction, technology, and educational initiatives for organizations including Microsoft, Intel, Disney, Bank of America, the U.S. Department of Defense, Orlando Science Center, Pittsburgh&#x27;s Kamin Science Center, Kellogg&#x27;s, Meta, the University of Akron, and the University of Florida.</p>
     <p>This operational foundation powers the data behind the portal—most notably Foretell&#x27;s U.S. Impact &amp; Growth Clock, which tracks machine production, labor-market shifts, and economic preparedness with transparent sourcing, alongside youth-facing initiatives such as Foretell the Future that invite students to engage directly with the economy they will enter.</p>
+      <section aria-labelledby="guidance-prototype-title">
+      <h2 id="guidance-prototype-title">Interactive portal prototype</h2>
+      <iframe id="guidance-prototype" title="Foretell Guidance Counselor Portal interactive prototype"
+        style="display:block;width:100%;height:780px;border:1px solid var(--steel-line)"
+        srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;
+&lt;title&gt;Foretell Guidance Counselor Portal&lt;/title&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap&quot;&gt;
+&lt;style&gt;
+:root{--bg:#08090a;--bg2:#0b0c0d;--card:#111214;--hv:rgba(255,255,255,.04);--line:rgba(255,255,255,.08);--tx:#f7f8f8;--mu:#8a8f98;--ac:#7c86ff;--ok:#4cb782;--wn:#f2c94c;--lw:250px;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 Inter,system-ui,-apple-system,&quot;Segoe UI&quot;,sans-serif;-webkit-font-smoothing:antialiased}
+.in{max-width:1180px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+header .in{display:flex;align-items:center;justify-content:space-between;height:68px}
+.lg{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:500;letter-spacing:-.02em}
+.mk{width:26px;height:26px;border-radius:50%;background:repeating-linear-gradient(135deg,var(--tx) 0 2px,transparent 2px 5px)}
+nav{display:flex;align-items:center;gap:30px;color:var(--mu)}nav a{color:inherit;text-decoration:none}nav a:hover{color:var(--tx)}
+.pb{background:var(--tx);color:var(--bg)!important;border-radius:999px;padding:9px 18px;font-weight:500}
+.hero{padding:88px 0 36px}
+.chip{color:var(--mu);font-size:14px}
+h1{font-size:clamp(38px,6.2vw,76px);line-height:1.04;letter-spacing:-.035em;font-weight:500;margin:14px 0 20px;max-width:900px;background:linear-gradient(180deg,var(--tx) 40%,var(--mu));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:20px;color:var(--mu);max-width:700px;margin:0 0 32px}
+.ctl{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--card)}
+.seg button{border:0;background:none;color:var(--mu);padding:8px 16px;border-radius:999px;font:inherit;cursor:pointer}
+.seg button.on{background:var(--hv);color:var(--tx);box-shadow:inset 0 0 0 1px var(--line)}
+section{padding:28px 0}
+.pn{border:1px solid var(--line);border-radius:20px;background:var(--bg2);overflow:hidden}
+.pd{padding:28px 32px}
+.cap{padding:26px 36px 40px;border-top:1px solid var(--line)}
+.cap h3{font-size:20px;font-weight:500;margin:0 0 6px}.cap p{margin:0;color:var(--mu);font-size:18px;max-width:640px}
+.lgd{display:flex;flex-wrap:wrap;gap:18px;color:var(--mu);font-size:14px;margin-bottom:18px}
+.lgd span:before{content:&quot;&quot;;display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;background:var(--c)}
+.tl{position:relative;--a:.2;--w:.27}
+.band{position:absolute;top:0;bottom:0;left:calc(var(--lw) + (100% - var(--lw))*var(--a));width:calc((100% - var(--lw))*var(--w));background:repeating-linear-gradient(135deg,rgba(124,134,255,.10) 0 4px,transparent 4px 9px);border-left:1px solid var(--ac);border-right:1px solid var(--ac);pointer-events:none;z-index:2}
+.band b{position:absolute;top:-2px;left:6px;font-size:11px;font-weight:500;color:var(--ac);background:var(--bg2);padding:0 4px;white-space:nowrap;transform:translateY(-100%)}
+.rw{display:grid;grid-template-columns:var(--lw) 1fr;align-items:center;border-top:1px solid var(--line)}
+.rw.hd{border:0;color:var(--mu);font-size:12px}
+.lb{padding:6px 12px 6px 0;display:flex;gap:8px;align-items:center;min-width:0;font-size:15px}
+.lb span.t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ind{cursor:pointer;font-weight:500}.ind:hover{background:var(--hv)}
+.jb{cursor:pointer;color:var(--mu)}.jb .lb{padding-left:24px}.jb:hover{background:var(--hv);color:var(--tx)}.jb.sel{background:var(--hv);color:var(--tx);box-shadow:inset 2px 0 var(--ac)}
+.cr{color:var(--mu);width:10px;font-size:11px}
+.dt{width:8px;height:8px;border-radius:50%;flex:none}
+.tk2{display:grid;grid-template-columns:repeat(15,1fr);gap:2px;padding:7px 0}
+.tk2 i{height:18px;border-radius:3px}.hd .tk2 i{height:auto;font-style:normal;text-align:center;font-size:11px}
+.two{display:grid;grid-template-columns:1.1fr 1fr}.two&gt;div+div{border-left:1px solid var(--line)}
+.k{font-size:13px;color:var(--mu);margin:16px 0 6px}.k:first-child{margin-top:0}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 12px;margin:0 6px 8px 0;color:var(--mu);font-size:14px}
+.pill.on{color:var(--tx);background:rgba(124,134,255,.16);border-color:transparent}
+h4{margin:0 0 4px;font-size:22px;font-weight:500;letter-spacing:-.01em}
+.cx{fill:var(--mu);font-size:10px}.cl{fill:none;stroke:var(--ac);stroke-width:2}.ca{fill:rgba(124,134,255,.14)}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ch{color:var(--mu);margin-bottom:10px}
+.kc{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:10px;cursor:pointer}
+.kc:hover{background:var(--hv)}
+.ic{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--mu);flex:none;display:inline-grid;place-items:center;font-size:9px;color:#fff}.ic.d{background:var(--ok);border-color:var(--ok)}
+.bar{height:6px;border-radius:3px;background:var(--hv);position:relative;margin:4px 0 20px}.bar i{position:absolute;inset:0 auto 0 0;background:var(--ac);border-radius:3px}
+.pv{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;color:var(--mu);font-size:15px}.pv b{display:block;color:var(--tx);font-weight:500;margin-bottom:4px}
+footer{padding:40px 0 80px;color:var(--mu);font-size:14px}
+.tk2 i.m{color:#fff;font-size:10px;line-height:18px;text-align:center;font-style:normal;box-shadow:inset 0 0 0 1px rgba(255,255,255,.8)}.fd{display:grid;grid-template-columns:1fr 1fr;gap:32px}.sl2{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:15px}.lv{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--wn);margin-right:8px}.btn{background:var(--tx);color:var(--bg);border:0;border-radius:999px;padding:9px 18px;font:inherit;font-weight:500;cursor:pointer}.fh{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+@media(max-width:860px){.fd{grid-template-columns:1fr}:root{--lw:140px}nav a:not(.pb){display:none}.pd{padding:20px 16px}.cap{padding:20px 22px 30px}.two{grid-template-columns:1fr}.two&gt;div+div{border:0;border-top:1px solid var(--line)}.cols{grid-template-columns:1fr 1fr}.pv{grid-template-columns:1fr 1fr}.lb{font-size:13px}.jb .lb{padding-left:14px}}
+
+.timeline-scroll { overflow-x: auto; padding-top: 18px; }
+.timeline-scroll .tl { min-width: 550px; }
+@media (max-width: 520px) {
+  .in { padding-inline: 12px; }
+  .hero { padding-top: 36px; }
+  .seg { flex-wrap: wrap; border-radius: 14px; }
+  .seg button { padding-inline: 10px; }
+  .cols, .pv { grid-template-columns: minmax(0, 1fr); }
+}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;header&gt;&lt;div class=&quot;in&quot;&gt;&lt;div class=&quot;lg&quot;&gt;&lt;span class=&quot;mk&quot;&gt;&lt;/span&gt;Foretell&lt;/div&gt;&lt;nav&gt;&lt;a href=&quot;#timeline&quot;&gt;Changing outlook&lt;/a&gt;&lt;a href=&quot;#detail&quot;&gt;Future education needs&lt;/a&gt;&lt;a href=&quot;#tracking&quot;&gt;Curriculum tracking&lt;/a&gt;&lt;a href=&quot;#privacy&quot;&gt;Privacy&lt;/a&gt;&lt;a class=&quot;pb&quot; href=&quot;#timeline&quot;&gt;Start a session&lt;/a&gt;&lt;/nav&gt;&lt;/div&gt;&lt;/header&gt;
+&lt;div class=&quot;in&quot;&gt;
+&lt;div class=&quot;hero&quot;&gt;
+ &lt;div class=&quot;chip&quot;&gt;An initiative of Foretell Foundation&lt;/div&gt;
+ &lt;h1&gt;Foretell Guidance Counselor Portal&lt;/h1&gt;
+ &lt;p class=&quot;sub&quot;&gt;A strategic web tool and data service that shows counselors how target careers are evolving so students can choose relevant courses, credentials, and pathways earlier. Forecasts track how AI and autonomous robotics reshape which jobs are needed, and when new training is needed, over the next 15 years.&lt;/p&gt;
+ &lt;div class=&quot;chip&quot; style=&quot;margin-bottom:10px&quot;&gt;Forecast scenario: pace of AI and autonomous robotics adoption through 2040&lt;/div&gt;&lt;div class=&quot;ctl&quot;&gt;&lt;div class=&quot;seg&quot; id=&quot;pc&quot;&gt;&lt;button data-p=&quot;0&quot;&gt;Slower adoption&lt;/button&gt;&lt;button data-p=&quot;1&quot; class=&quot;on&quot;&gt;Baseline&lt;/button&gt;&lt;button data-p=&quot;2&quot;&gt;Faster adoption&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;seg&quot; id=&quot;seg&quot;&gt;&lt;button data-g=&quot;ms&quot;&gt;Middle school&lt;/button&gt;&lt;button data-g=&quot;hs&quot; class=&quot;on&quot;&gt;High school&lt;/button&gt;&lt;/div&gt;&lt;span class=&quot;chip&quot; id=&quot;idc&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;section id=&quot;feed&quot;&gt;&lt;div class=&quot;pn&quot;&gt;&lt;div class=&quot;pd&quot;&gt;&lt;div class=&quot;fh&quot;&gt;&lt;div&gt;&lt;span class=&quot;lv&quot;&gt;&lt;/span&gt;&lt;b&gt;Forecast data feed&lt;/b&gt; &lt;span class=&quot;chip&quot; id=&quot;upd&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;button class=&quot;btn&quot; id=&quot;rf&quot;&gt;Simulate data refresh&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;fd&quot; id=&quot;fd&quot; style=&quot;margin-top:18px&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;cap&quot;&gt;&lt;h3&gt;Data layer&lt;/h3&gt;&lt;p&gt;Pairs public labor-market, occupational, hiring, and placement records with policy and investment shifts and industry leader forecasts. Every figure is labeled with its source, date, and whether it is actual or modeled.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;section id=&quot;timeline&quot;&gt;&lt;div class=&quot;pn&quot;&gt;&lt;div class=&quot;pd&quot;&gt;
+ &lt;div class=&quot;lgd&quot; id=&quot;lgd&quot;&gt;&lt;/div&gt;
+ &lt;div class=&quot;timeline-scroll&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Scrollable forecast timeline&quot;&gt;&lt;div class=&quot;tl&quot; id=&quot;tl&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;div class=&quot;cap&quot;&gt;&lt;h3&gt;Changing outlook&lt;/h3&gt;&lt;p&gt;How AI and autonomous robotics are forecast to reshape which jobs are needed from today to 2040, and when new training is needed (◆). Select a job for details. The shaded window is when the selected grade band is expected to enter the workforce.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;section id=&quot;detail&quot;&gt;&lt;div class=&quot;pn&quot;&gt;&lt;div class=&quot;two&quot;&gt;&lt;div class=&quot;pd&quot; id=&quot;d1&quot;&gt;&lt;/div&gt;&lt;div class=&quot;pd&quot; id=&quot;d2&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;cap&quot;&gt;&lt;h3&gt;Future education needs&lt;/h3&gt;&lt;p&gt;Skills, courses, degrees, and credentials likely to matter by workforce entry alongside current baselines, with multiple pathways.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;section id=&quot;tracking&quot;&gt;&lt;div class=&quot;pn&quot;&gt;&lt;div class=&quot;pd&quot;&gt;&lt;div id=&quot;al&quot;&gt;&lt;/div&gt;&lt;div class=&quot;cols&quot; id=&quot;board&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;cap&quot;&gt;&lt;h3&gt;Multi-year curriculum tracking&lt;/h3&gt;&lt;p&gt;The counselor logs the courses and credentials the student has already completed alongside upcoming classes, building a living roadmap that tracks alignment with the target job over multiple school years.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;section id=&quot;privacy&quot;&gt;&lt;div class=&quot;pn&quot;&gt;&lt;div class=&quot;cap&quot; style=&quot;border:0&quot;&gt;&lt;div class=&quot;pv&quot;&gt;&lt;div&gt;&lt;b&gt;No student accounts or exposed personal data&lt;/b&gt;No student names, contact information, or school records are exposed to Foretell.&lt;/div&gt;&lt;div&gt;&lt;b&gt;Counselor-locked registry with key-based deletion&lt;/b&gt;Destroying the key permanently renders the record unreadable.&lt;/div&gt;&lt;div&gt;&lt;b&gt;Legal and school alignment&lt;/b&gt;Designed with attention to FERPA and COPPA.&lt;/div&gt;&lt;div&gt;&lt;b&gt;Conversation aid, not a verdict&lt;/b&gt;A starting point for counselor and family judgment.&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;footer&gt;Industries, jobs, curves, drivers and courses shown are illustrative sample data, modeled. The data feed is simulated in this prototype. In production every figure carries its source, date, and whether it is actual or modeled.&lt;/footer&gt;
+&lt;/div&gt;
+&lt;script&gt;
+var I=[
+[&quot;Healthcare&quot;,[[&quot;Registered nurse&quot;,62,82,&quot;g&quot;],[&quot;Physical therapist&quot;,58,78,&quot;g&quot;],[&quot;Medical records specialist&quot;,55,32,&quot;r&quot;]],[&quot;Charting and documentation&quot;,&quot;Monitoring vitals&quot;],[&quot;Biology and anatomy&quot;,&quot;Communication&quot;,&quot;Health informatics&quot;],[&quot;CNA or LPN certificate&quot;,&quot;Associate degree&quot;,&quot;Bachelor’s degree&quot;],[&quot;Biology&quot;,&quot;Chemistry&quot;,&quot;Anatomy and physiology&quot;,&quot;CNA certification&quot;],[1,0,4]],
+[&quot;Technology&quot;,[[&quot;Cybersecurity analyst&quot;,60,85,&quot;g&quot;],[&quot;Software developer&quot;,55,60,&quot;s&quot;],[&quot;IT support specialist&quot;,52,40,&quot;r&quot;]],[&quot;Routine coding&quot;,&quot;Testing&quot;],[&quot;Computational thinking&quot;,&quot;Statistics&quot;,&quot;Security basics&quot;],[&quot;Industry certification&quot;,&quot;Associate degree&quot;,&quot;Bachelor’s degree&quot;],[&quot;Intro computer science&quot;,&quot;Statistics&quot;,&quot;AP Computer Science A&quot;,&quot;Data structures&quot;],[4,1,0]],
+[&quot;Skilled trades and construction&quot;,[[&quot;Electrician&quot;,58,90,&quot;g&quot;],[&quot;HVAC technician&quot;,55,80,&quot;g&quot;],[&quot;Construction manager&quot;,50,62,&quot;s&quot;]],[&quot;Estimating and planning&quot;,&quot;Diagnostics&quot;],[&quot;Applied math&quot;,&quot;Blueprint reading&quot;,&quot;Safety codes&quot;],[&quot;Apprenticeship&quot;,&quot;Journeyman license&quot;,&quot;Safety certificate&quot;],[&quot;Algebra I&quot;,&quot;Geometry&quot;,&quot;Intro to construction trades&quot;,&quot;CTE program&quot;],[3,2,1]],
+[&quot;Manufacturing&quot;,[[&quot;Robotics technician&quot;,50,84,&quot;g&quot;],[&quot;Quality inspector&quot;,50,48,&quot;s&quot;],[&quot;Machine operator&quot;,55,38,&quot;r&quot;]],[&quot;Repetitive assembly&quot;,&quot;Inspection&quot;],[&quot;Robotics basics&quot;,&quot;Applied math&quot;,&quot;Process control&quot;],[&quot;Certificate&quot;,&quot;Apprenticeship&quot;,&quot;Associate degree&quot;],[&quot;Algebra II&quot;,&quot;Physics&quot;,&quot;Intro to manufacturing&quot;,&quot;Robotics or CNC&quot;],[4,3,1]],
+[&quot;Energy and utilities&quot;,[[&quot;Solar installer&quot;,50,85,&quot;g&quot;],[&quot;Grid engineer&quot;,55,82,&quot;g&quot;],[&quot;Power plant operator&quot;,52,40,&quot;r&quot;]],[&quot;Meter reading&quot;,&quot;Plant monitoring&quot;],[&quot;Electrical systems&quot;,&quot;Data analysis&quot;,&quot;Safety&quot;],[&quot;Apprenticeship&quot;,&quot;Certificate&quot;,&quot;Engineering degree&quot;],[&quot;Algebra II&quot;,&quot;Physics&quot;,&quot;Intro to electricity&quot;,&quot;Dual-enrollment technology&quot;],[3,1,0]],
+[&quot;Finance and business&quot;,[[&quot;Financial analyst&quot;,55,62,&quot;s&quot;],[&quot;Accountant&quot;,55,48,&quot;s&quot;],[&quot;Bookkeeping clerk&quot;,55,25,&quot;r&quot;]],[&quot;Data entry&quot;,&quot;Reconciliation&quot;],[&quot;Statistics&quot;,&quot;Spreadsheet modeling&quot;,&quot;Ethics&quot;],[&quot;Bookkeeping certificate&quot;,&quot;Associate degree&quot;,&quot;Bachelor’s degree&quot;],[&quot;Business and finance&quot;,&quot;Statistics&quot;,&quot;Accounting I&quot;,&quot;Dual-enrollment accounting&quot;],[0,1,4]],
+[&quot;Education and social services&quot;,[[&quot;School counselor&quot;,52,66,&quot;g&quot;],[&quot;Social worker&quot;,55,70,&quot;g&quot;],[&quot;Teacher&quot;,55,62,&quot;s&quot;]],[&quot;Grading&quot;,&quot;Paperwork&quot;],[&quot;Communication&quot;,&quot;Empathy&quot;,&quot;Learning design&quot;],[&quot;Associate degree&quot;,&quot;Bachelor’s degree&quot;,&quot;State license&quot;],[&quot;Psychology&quot;,&quot;Child development&quot;,&quot;Peer tutoring&quot;,&quot;Education pathway&quot;],[0,1,4]],
+[&quot;Transportation and logistics&quot;,[[&quot;Logistics analyst&quot;,50,72,&quot;g&quot;],[&quot;Truck driver&quot;,58,52,&quot;s&quot;],[&quot;Warehouse associate&quot;,55,45,&quot;r&quot;]],[&quot;Route planning&quot;,&quot;Dispatching&quot;],[&quot;Data analysis&quot;,&quot;Safety&quot;,&quot;Systems thinking&quot;],[&quot;CDL&quot;,&quot;Certificate&quot;,&quot;Associate degree&quot;],[&quot;Algebra I&quot;,&quot;Intro to logistics&quot;,&quot;Statistics&quot;,&quot;CDL prep&quot;],[4,2,1]],
+[&quot;Retail and hospitality&quot;,[[&quot;Chef&quot;,52,60,&quot;s&quot;],[&quot;Hotel manager&quot;,50,58,&quot;s&quot;],[&quot;Retail cashier&quot;,55,28,&quot;r&quot;]],[&quot;Checkout&quot;,&quot;Scheduling&quot;],[&quot;Customer service&quot;,&quot;Problem solving&quot;,&quot;Food safety&quot;],[&quot;Food safety certificate&quot;,&quot;Associate degree&quot;,&quot;On-the-job training&quot;],[&quot;Business basics&quot;,&quot;Culinary arts&quot;,&quot;Marketing&quot;,&quot;Hospitality management&quot;],[4,1,3]],
+[&quot;Public service and legal&quot;,[[&quot;Emergency medical technician&quot;,55,75,&quot;g&quot;],[&quot;Police officer&quot;,55,58,&quot;s&quot;],[&quot;Paralegal&quot;,52,44,&quot;r&quot;]],[&quot;Document review&quot;,&quot;Records&quot;],[&quot;Communication&quot;,&quot;Ethics&quot;,&quot;Critical judgment&quot;],[&quot;Certificate&quot;,&quot;Associate degree&quot;,&quot;Military training&quot;],[&quot;Government&quot;,&quot;English composition&quot;,&quot;Criminal justice&quot;,&quot;Emergency services&quot;],[4,1,5]],
+[&quot;Creative and media&quot;,[[&quot;Creative director&quot;,50,60,&quot;s&quot;],[&quot;Video producer&quot;,52,58,&quot;s&quot;],[&quot;Graphic designer&quot;,55,45,&quot;r&quot;]],[&quot;Asset production&quot;,&quot;Editing&quot;],[&quot;Storytelling&quot;,&quot;Visual design&quot;,&quot;Human-AI collaboration&quot;],[&quot;Portfolio&quot;,&quot;Certificate&quot;,&quot;Bachelor’s degree&quot;],[&quot;Digital media&quot;,&quot;Video production&quot;,&quot;Design&quot;,&quot;Portfolio studio&quot;],[4,1,0]],
+[&quot;Agriculture and environment&quot;,[[&quot;Agricultural technician&quot;,50,74,&quot;g&quot;],[&quot;Environmental scientist&quot;,52,72,&quot;g&quot;],[&quot;Farm equipment operator&quot;,52,44,&quot;r&quot;]],[&quot;Manual harvesting&quot;,&quot;Monitoring&quot;],[&quot;Biology&quot;,&quot;Data and sensors&quot;,&quot;Sustainability&quot;],[&quot;Certificate&quot;,&quot;Associate degree&quot;,&quot;Bachelor’s degree&quot;],[&quot;Biology&quot;,&quot;Environmental science&quot;,&quot;Ag technology&quot;,&quot;Dual-enrollment&quot;],[1,4,0]]];
+var PW=[&quot;Four-year college&quot;,&quot;Community college&quot;,&quot;Trade school&quot;,&quot;Apprenticeship&quot;,&quot;Certificates&quot;,&quot;Military service&quot;];
+var COL={g:&quot;76,183,130&quot;,s:&quot;124,134,255&quot;,r:&quot;242,201,76&quot;};
+var g=&quot;hs&quot;,open={0:1,1:1},sel=[0,0],done={},ID=&quot;FT-&quot;+Math.random().toString(36).slice(2,8).toUpperCase(),$=function(i){return document.getElementById(i)};
+var PF=[.8,1,1.25],pace=1,rev=0,LOG=[];
+function ev(j){return j[2]+(rev?Math.sin(rev*12.9898+j[0].length*78.233)*6:0)}
+function ser(j){var e=ev(j);return Array.apply(null,Array(15)).map(function(_,i){var t=Math.min(1,i/14*PF[pace]),d=j[3],f=d===&quot;g&quot;?Math.pow(t,1.35):d===&quot;r&quot;?1-Math.pow(1-t,1.6):t+.12*Math.sin(t*Math.PI*2)*(1-t);return Math.max(5,Math.min(98,j[1]+(e-j[1])*f))})}
+function shift(j){var s=ser(j),th=Math.max(6,Math.abs(ev(j)-j[1])*.5);for(var i=1;i&lt;15;i++)if(Math.abs(s[i]-s[0])&gt;=th)return i;return 14}
+function drv(n,d){var s=Array.apply(null,Array(15)).map(function(_,i){return 12+86*Math.pow(Math.min(1,i/14*PF[pace]),d)});return&#x27;&lt;div class=&quot;rw&quot;&gt;&lt;div class=&quot;lb&quot;&gt;&lt;span class=&quot;dt&quot; style=&quot;background:#fff&quot;&gt;&lt;/span&gt;&lt;span class=&quot;t&quot;&gt;Driver: &#x27;+n+&#x27;&lt;/span&gt;&lt;/div&gt;&#x27;+bar(s,&quot;255,255,255&quot;)+&#x27;&lt;/div&gt;&#x27;}
+function train(j,w){var y=2026+shift(j),m=y&lt;=w[0]?&quot;The shift lands before entry, so build these skills in school.&quot;:y&lt;=w[1]?&quot;The shift lands during the entry window, so plan a mid-course update.&quot;:&quot;The shift lands after entry, so plan retraining by &quot;+y+&quot;.&quot;;return&#x27;&lt;div class=&quot;k&quot;&gt;When new training is needed&lt;/div&gt;&lt;span class=&quot;pill on&quot;&gt;Start by &#x27;+(y-2)+&#x27;&lt;/span&gt;&lt;span class=&quot;pill&quot;&gt;Shift around &#x27;+y+&#x27;&lt;/span&gt;&lt;div style=&quot;color:var(--mu);font-size:15px&quot;&gt;&#x27;+m+&#x27;&lt;/div&gt;&#x27;}
+function lab(d){return d===&quot;g&quot;?&quot;Growing&quot;:d===&quot;s&quot;?&quot;Changing mix&quot;:g===&quot;ms&quot;?&quot;Changing&quot;:&quot;Routine tasks shrinking&quot;}
+function col(d){return d===&quot;r&quot;&amp;&amp;g===&quot;ms&quot;?COL.s:COL[d]}
+function bar(s,c,m){return&#x27;&lt;div class=&quot;tk2&quot;&gt;&#x27;+s.map(function(v,i){return&#x27;&lt;i&#x27;+(i===m?&#x27; class=&quot;m&quot;&#x27;:&#x27;&#x27;)+&#x27; style=&quot;background:rgba(&#x27;+c+&#x27;,&#x27;+(.12+.88*v/100).toFixed(2)+&#x27;)&quot;&gt;&#x27;+(i===m?&quot;◆&quot;:&quot;&quot;)+&#x27;&lt;/i&gt;&#x27;}).join(&quot;&quot;)+&#x27;&lt;/div&gt;&#x27;}
+function win(){return g===&quot;ms&quot;?[2033,2037]:[2029,2033]}
+function R(){
+ var w=win(),cur=I[sel[0]],job=cur[1][sel[1]];
+ $(&quot;idc&quot;).textContent=&quot;Anonymous ID &quot;+ID+&quot; · &quot;+(g===&quot;ms&quot;?&quot;Middle school&quot;:&quot;High school&quot;);
+ $(&quot;lgd&quot;).innerHTML=&#x27;&lt;span style=&quot;--c:rgb(76,183,130)&quot;&gt;Growing&lt;/span&gt;&lt;span style=&quot;--c:rgb(124,134,255)&quot;&gt;Changing mix&lt;/span&gt;&#x27;+(g===&quot;ms&quot;?&quot;&quot;:&#x27;&lt;span style=&quot;--c:rgb(242,201,76)&quot;&gt;Routine tasks shrinking&lt;/span&gt;&#x27;)+&#x27;&lt;span style=&quot;--c:rgba(124,134,255,.4)&quot;&gt;Workforce entry window (estimated)&lt;/span&gt;&lt;span style=&quot;--c:rgba(255,255,255,.12)&quot;&gt;Lighter means lower demand&lt;/span&gt;&lt;span style=&quot;--c:#fff&quot;&gt;◆ New training needed&lt;/span&gt;&#x27;;
+ var h=&#x27;&lt;div class=&quot;rw hd&quot;&gt;&lt;div&gt;&lt;/div&gt;&lt;div class=&quot;tk2&quot;&gt;&#x27;+Array.apply(null,Array(15)).map(function(_,i){return&#x27;&lt;i&gt;&#x27;+(i%2?&quot;&quot;:2026+i)+&#x27;&lt;/i&gt;&#x27;}).join(&quot;&quot;)+&#x27;&lt;/div&gt;&lt;/div&gt;&#x27;;
+ h+=drv(&quot;AI capability&quot;,1)+drv(&quot;Robotics deployment&quot;,1.6)+&#x27;&lt;div class=&quot;rw hd&quot;&gt;&lt;div class=&quot;lb&quot; style=&quot;font-size:12px;color:var(--mu)&quot;&gt;Industries and jobs&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;/div&gt;&#x27;;I.forEach(function(ind,a){
+  var all=ind[1].map(ser),avg=all[0].map(function(_,i){return(all[0][i]+all[1][i]+all[2][i])/3});
+  h+=&#x27;&lt;div class=&quot;rw ind&quot; data-i=&quot;&#x27;+a+&#x27;&quot;&gt;&lt;div class=&quot;lb&quot;&gt;&lt;span class=&quot;cr&quot;&gt;&#x27;+(open[a]?&quot;▾&quot;:&quot;▸&quot;)+&#x27;&lt;/span&gt;&lt;span class=&quot;t&quot;&gt;&#x27;+ind[0]+&#x27;&lt;/span&gt;&lt;/div&gt;&#x27;+bar(avg,&quot;150,156,170&quot;)+&#x27;&lt;/div&gt;&#x27;;
+  if(open[a])ind[1].forEach(function(j,b){h+=&#x27;&lt;div class=&quot;rw jb &#x27;+(sel[0]===a&amp;&amp;sel[1]===b?&quot;sel&quot;:&quot;&quot;)+&#x27;&quot; data-i=&quot;&#x27;+a+&#x27;&quot; data-j=&quot;&#x27;+b+&#x27;&quot;&gt;&lt;div class=&quot;lb&quot;&gt;&lt;span class=&quot;dt&quot; style=&quot;background:rgb(&#x27;+col(j[3])+&#x27;)&quot;&gt;&lt;/span&gt;&lt;span class=&quot;t&quot;&gt;&#x27;+j[0]+&#x27;&lt;/span&gt;&lt;/div&gt;&#x27;+bar(all[b],col(j[3]),shift(j))+&#x27;&lt;/div&gt;&#x27;});
+ });
+ $(&quot;tl&quot;).style.setProperty(&quot;--a&quot;,(w[0]-2026)/15);$(&quot;tl&quot;).style.setProperty(&quot;--w&quot;,(w[1]-w[0])/15);
+ $(&quot;tl&quot;).innerHTML=h+&#x27;&lt;div class=&quot;band&quot;&gt;&lt;b&gt;Entry &#x27;+w[0]+&#x27;–&#x27;+w[1]+&#x27;&lt;/b&gt;&lt;/div&gt;&#x27;;
+ // detail
+ var s=ser(job),P=s.map(function(v,i){return[40+i*34.3,150-v*1.3]}),L=P.map(function(p){return p.join(&quot;,&quot;)}),x0=40+(w[0]-2026)*34.3,x1=40+(w[1]-2026)*34.3;
+ $(&quot;d1&quot;).innerHTML=&#x27;&lt;div class=&quot;k&quot;&gt;&#x27;+cur[0]+&#x27;&lt;/div&gt;&lt;h4&gt;&#x27;+job[0]+&#x27;&lt;/h4&gt;&lt;span class=&quot;pill on&quot;&gt;&#x27;+lab(job[3])+&#x27;&lt;/span&gt;&lt;svg viewBox=&quot;0 0 560 190&quot; width=&quot;100%&quot; role=&quot;img&quot; aria-label=&quot;Demand outlook&quot;&gt;&lt;rect x=&quot;&#x27;+x0+&#x27;&quot; y=&quot;10&quot; width=&quot;&#x27;+(x1-x0)+&#x27;&quot; height=&quot;140&quot; fill=&quot;rgba(124,134,255,.14)&quot; stroke=&quot;var(--ac)&quot; stroke-width=&quot;1&quot;/&gt;&lt;path class=&quot;ca&quot; d=&quot;M&#x27;+L[0]+&#x27; L&#x27;+L.join(&quot; L&quot;)+&#x27; L&#x27;+P[14][0]+&#x27;,150 L40,150Z&quot;/&gt;&lt;polyline class=&quot;cl&quot; points=&quot;&#x27;+L.join(&quot; &quot;)+&#x27;&quot;/&gt;&#x27;+P.filter(function(_,i){return i%2===0}).map(function(p,i){return&#x27;&lt;text class=&quot;cx&quot; x=&quot;&#x27;+p[0]+&#x27;&quot; y=&quot;172&quot; text-anchor=&quot;middle&quot;&gt;&#x27;+(2026+i*2)+&#x27;&lt;/text&gt;&#x27;}).join(&quot;&quot;)+&#x27;&lt;/svg&gt;&lt;div class=&quot;k&quot; style=&quot;margin-top:6px&quot;&gt;Modeled demand index · illustrative sample · shaded: workforce entry window&lt;/div&gt;&#x27;+train(job,w);
+ $(&quot;d2&quot;).innerHTML=&#x27;&lt;div class=&quot;k&quot;&gt;Tasks expected to shift&lt;/div&gt;&#x27;+cur[2].map(function(t){return&#x27;&lt;span class=&quot;pill&quot;&gt;&#x27;+t+&#x27;&lt;/span&gt;&#x27;}).join(&quot;&quot;)+&#x27;&lt;div class=&quot;k&quot;&gt;Skills likely to matter by workforce entry&lt;/div&gt;&#x27;+cur[3].map(function(t){return&#x27;&lt;span class=&quot;pill&quot;&gt;&#x27;+t+&#x27;&lt;/span&gt;&#x27;}).join(&quot;&quot;)+&#x27;&lt;div class=&quot;k&quot;&gt;Credentials and degrees&lt;/div&gt;&#x27;+cur[4].map(function(t){return&#x27;&lt;span class=&quot;pill&quot;&gt;&#x27;+t+&#x27;&lt;/span&gt;&#x27;}).join(&quot;&quot;)+&#x27;&lt;div class=&quot;k&quot;&gt;Human-AI collaboration skills&lt;/div&gt;&lt;span class=&quot;pill&quot;&gt;Reviewing AI output&lt;/span&gt;&lt;span class=&quot;pill&quot;&gt;Asking clear questions&lt;/span&gt;&lt;span class=&quot;pill&quot;&gt;Judgment&lt;/span&gt;&lt;div class=&quot;k&quot;&gt;Multiple pathways&lt;/div&gt;&#x27;+PW.map(function(p,i){return&#x27;&lt;span class=&quot;pill &#x27;+(cur[6].indexOf(i)&gt;-1?&quot;on&quot;:&quot;&quot;)+&#x27;&quot;&gt;&#x27;+p+&#x27;&lt;/span&gt;&#x27;}).join(&quot;&quot;);
+ $(&quot;upd&quot;).textContent=&quot;Sample data · revision &quot;+rev+&quot; · live connection not enabled in this prototype&quot;;
+ $(&quot;fd&quot;).innerHTML=&#x27;&lt;div&gt;&lt;div class=&quot;k&quot;&gt;Sources&lt;/div&gt;&#x27;+[&quot;Foretell U.S. Impact &amp;amp; Growth Clock: machine production and labor-market shifts&quot;,&quot;Public labor-market, occupational, hiring, and placement records&quot;,&quot;Policy and investment shifts&quot;,&quot;Industry leader forecasts&quot;].map(function(s){return&#x27;&lt;div class=&quot;sl2&quot;&gt;&lt;span&gt;&#x27;+s+&#x27;&lt;/span&gt;&lt;span class=&quot;pill&quot; style=&quot;margin:0;white-space:nowrap&quot;&gt;Sample · modeled&lt;/span&gt;&lt;/div&gt;&#x27;}).join(&quot;&quot;)+&#x27;&lt;/div&gt;&lt;div&gt;&lt;div class=&quot;k&quot;&gt;Latest forecast revisions&lt;/div&gt;&#x27;+(LOG.length?LOG.slice(0,4).map(function(l){return&#x27;&lt;div class=&quot;sl2&quot;&gt;&lt;span&gt;&#x27;+l+&#x27;&lt;/span&gt;&lt;/div&gt;&#x27;}).join(&quot;&quot;):&#x27;&lt;div class=&quot;chip&quot;&gt;None yet. Use Simulate data refresh.&lt;/div&gt;&#x27;)+&#x27;&lt;/div&gt;&#x27;;
+ // tracking
+ var n=cur[5].length,dn=0;
+ $(&quot;board&quot;).innerHTML=cur[5].map(function(c,i){var d=done[sel[0]+&quot;-&quot;+i];if(d)dn++;return&#x27;&lt;div&gt;&lt;div class=&quot;ch&quot;&gt;Grade &#x27;+(9+i)+&#x27;&lt;/div&gt;&lt;div class=&quot;kc&quot; data-c=&quot;&#x27;+i+&#x27;&quot;&gt;&lt;span class=&quot;ic &#x27;+(d?&quot;d&quot;:&quot;&quot;)+&#x27;&quot;&gt;&#x27;+(d?&quot;✓&quot;:&quot;&quot;)+&#x27;&lt;/span&gt;&#x27;+c+&#x27;&lt;/div&gt;&lt;/div&gt;&#x27;}).join(&quot;&quot;);
+ $(&quot;al&quot;).innerHTML=&#x27;&lt;div class=&quot;k&quot;&gt;Target job: &#x27;+job[0]+&#x27; · alignment&lt;/div&gt;&lt;div class=&quot;bar&quot;&gt;&lt;i style=&quot;width:&#x27;+Math.round(dn/n*100)+&#x27;%&quot;&gt;&lt;/i&gt;&lt;/div&gt;&#x27;;
+}
+document.onclick=function(e){var j=e.target.closest(&quot;.jb&quot;),i=e.target.closest(&quot;.ind&quot;),c=e.target.closest(&quot;.kc&quot;);
+ if(j){sel=[+j.dataset.i,+j.dataset.j]}else if(i){var a=+i.dataset.i;open[a]=!open[a]}else if(c){var k=sel[0]+&quot;-&quot;+c.dataset.c;done[k]=!done[k]}else return;R()};
+$(&quot;seg&quot;).onclick=function(e){var b=e.target.closest(&quot;button&quot;);if(!b)return;g=b.dataset.g;[].forEach.call(this.children,function(x){x.classList.toggle(&quot;on&quot;,x===b)});R()};
+$(&quot;pc&quot;).onclick=function(e){var b=e.target.closest(&quot;button&quot;);if(!b)return;pace=+b.dataset.p;[].forEach.call(this.children,function(x){x.classList.toggle(&quot;on&quot;,x===b)});R()};
+$(&quot;rf&quot;).onclick=function(){var pv={},ch=[];I.forEach(function(n){n[1].forEach(function(j){pv[j[0]]=ser(j)[14]})});rev++;I.forEach(function(n){n[1].forEach(function(j){ch.push([j[0],ser(j)[14]-pv[j[0]]])})});ch.sort(function(a,b){return Math.abs(b[1])-Math.abs(a[1])});ch.slice(0,3).reverse().forEach(function(c){LOG.unshift(c[0]+&quot;: 2040 outlook &quot;+(c[1]&gt;=0?&quot;▲ &quot;:&quot;▼ &quot;)+Math.abs(Math.round(c[1]))+&quot; pts (simulated)&quot;)});R()};
+R();
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+"></iframe>
+    </section>
+    <script>
+      (function () {
+        var frame = document.getElementById('guidance-prototype');
+        var observer;
+        frame.addEventListener('load', function () {
+          if (observer) observer.disconnect();
+          var body = frame.contentDocument.body;
+          function fitPortal() {
+            var height = Math.ceil(body.getBoundingClientRect().height);
+            if (height > 0) frame.style.height = height + 'px';
+          }
+          fitPortal();
+          if (typeof ResizeObserver === 'function') {
+            observer = new ResizeObserver(fitPortal);
+            observer.observe(body);
+          }
+        });
+      })();
+    </script>
   </article>
 
   <section class="page" id="p-cases" hidden>
